@@ -59,7 +59,8 @@ setup_sessions :-
           timeout(7200),                        % 2 hours
           gc(active)
         ]),
-    set_http_only.
+    set_http_only,
+    set_secure.
 
 %!  set_http_only
 %
@@ -73,5 +74,16 @@ set_http_only :-
         [ http_only(true)
         ]).
 set_http_only.
+
+%!  set_secure
+%
+%   Set the ``Secure`` attribute on the session cookie if the session is
+%   created over HTTPS, so local deployments can still use plain HTTP.
+%   Behind a reverse proxy this requires the session option
+%   proxy_enabled(true).  Requires a SWI-Prolog version that supports
+%   secure(auto).
+
+set_secure :-
+    catch(http_set_session_options([secure(auto)]), error(_,_), true).
 
 :- endif.
