@@ -905,6 +905,8 @@ reclaim_wsid_session(WSID) :-
 
 :- listen(http_session(end(SessionID, _Peer)),
           destroy_session_user(SessionID)).
+:- listen(http_session(renew(Old, New)),
+          renew_session_user(Old, New)).
 
 create_session_user(Session, TmpUser, UserData, _Options) :-
     session_user(Session, TmpUser),
@@ -915,6 +917,34 @@ create_session_user(Session, TmpUser, UserData, Options) :-
     get_visitor_data(UserData, Options),
     session_user_create(Session, TmpUser),
     visitor_data_set(TmpUser, UserData).
+
+%!  renew_session_user(+Old, +New) is det.
+%
+%   The session id changed from Old to   New (on login) while keeping the
+%   session data, including  swish_user/1  and   wsid/2.  Move  the
+%   websockets to the new session and remove   the  chat data from the
+%   old session, such that closing the   old  session does not destroy
+%   the visitor.
+
+renew_session_user(Old, New) :-
+    findall(WSID, wsid_session(WSID, Old), WSIDs),
+    forall(member(WSID, WSIDs),
+           wsid_session_move(WSID, Old, New)),
+    http_session_retractall(wsid(_,_), Old),
+    http_session_retractall(swish_user(_), Old).
+
+wsid_session_move(WSID, Old, New) :-
+    redis_key(session(WSID), Server, SessionKey),
+    !,
+    (   redis(Server, get(SessionKey), at(Consumer, Old))
+    ->  redis(Server, set(SessionKey, at(Consumer,New) as prolog))
+    ;   true
+    ).
+wsid_session_move(WSID, Old, New) :-
+    (   retract(wsid_session_db(WSID, Old))
+    ->  assertz(wsid_session_db(WSID, New))
+    ;   true
+    ).
 
 destroy_session_user(Session) :-
     forall(wsid_session(WSID, Session, _Token),
