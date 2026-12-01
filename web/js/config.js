@@ -63,42 +63,36 @@ var KEY = "SWISHCONFIG";
 
 var config;
 
-function getCachedConfig() {
-  if ( typeof(Storage) !== "undefined" && window.swish.config_hash ) {
-    var str;
+/* The configuration used to be cached in localStorage.  Notebook
+   scripts can write there, so we now rely on the browser's HTTP cache
+   using a URL that contains the configuration hash.  Remove the old
+   cached copy.
+*/
 
-    if ( (str = localStorage.getItem(KEY)) ) {
-      value = JSON.parse(str);
-      if ( value.hash == window.swish.config_hash )
-	return value.config;
-    }
-  }
-}
+if ( typeof(Storage) !== "undefined" )
+  localStorage.removeItem(KEY);
 
-function setCachedConfig(config) {
-  if ( typeof(Storage) !== "undefined" && window.swish.config_hash ) {
-    localStorage.setItem(KEY, JSON.stringify(
-      { hash: window.swish.config_hash,
-        config: config
-      }));
-  }
+function configURL() {
+  var url = "swish_config.json";
+
+  if ( window.swish && window.swish.config_hash )
+    url += "?hash=" + encodeURIComponent(window.swish.config_hash);
+
+  return url;
 }
 
 if ( !config ) {
-  if ( !(config = getCachedConfig()) ) {
-    $.ajax(
-      { url: "swish_config.json",
-	dataType: "json",
-	async: false,
-	success: function(data) {
-	  config = data;
-	  setCachedConfig(config);
-	},
-	error: function() {
-	  alert("Failed to fetch configuration from server");
-	}
-      });
-  }
+  $.ajax(
+    { url: configURL(),
+      dataType: "json",
+      async: false,
+      success: function(data) {
+	config = data;
+      },
+      error: function() {
+	alert("Failed to fetch configuration from server");
+      }
+    });
 }
 
 return config;

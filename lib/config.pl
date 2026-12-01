@@ -65,11 +65,22 @@
 %
 %	Emit a configuration object to the client if the client requests
 %	for '.../swish_config.json', regardless  of   the  path  prefix.
+%	If the request has a parameter `hash` that matches the hash of
+%	the configuration, the reply may be cached by the browser for
+%	as long as it wants, as a changed configuration has a different
+%	hash.  This replaces caching the configuration in the browser's
+%	localStorage, which can be modified by scripts in notebooks.
 
 swish_reply_config(Request, Options) :-
 	option(path(Path), Request),
 	file_base_name(Path, 'swish_config.json'),
 	json_config(JSON, Options),
+	(   option(search(Search), Request),
+	    memberchk(hash=Hash, Search),
+	    variant_sha1(JSON, Hash)
+	->  format('Cache-Control: private, max-age=31536000, immutable~n')
+	;   true
+	),
 	reply_json(JSON).
 
 %%	swish_config_hash(-Hash, +Options) is det.
