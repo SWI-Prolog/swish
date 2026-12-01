@@ -36,10 +36,14 @@ swish_config:config(default_query,	'user:"me"').
 :- initialization
     set_prolog_flag(max_integer_size, 10 000 000).
 
-% swish:slave_limit controls the max number of pengines per client
+% swish:slave_limit controls the max number of pengines a pengine can create
+% swish:session_limit controls the max number of pengines per HTTP session
+% swish:peer_limit controls the max number of pengines per client IP address
 % swish:thread_pool_size controls the max number of concurrent pengines
 % swish:thread_pool_stacks controls the pengine thread creation options
 
 :- set_setting_default(swish:slave_limit,        3).
 :- set_setting_default(swish:thread_pool_size,   200).
+:- set_setting_default(swish:session_limit,      10).
+:- set_setting_default(swish:peer_limit,         50).
 :- set_setting_default(swish:thread_pool_stacks, [stack(250 000 000)]).

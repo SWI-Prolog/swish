@@ -38,10 +38,14 @@ swish_config:config(chat,                 true).
 swish_config:config(default_query,        '').
 swish_config:config(chat_spam_protection, false).
 
-% swish:slave_limit controls the max number of pengines per client
+% swish:slave_limit controls the max number of pengines a pengine can create
+% swish:session_limit controls the max number of pengines per HTTP session
+% swish:peer_limit controls the max number of pengines per client IP address
 % swish:thread_pool_size controls the max number of concurrent pengines
 % swish:thread_pool_stacks controls the pengine thread creation options
 
 :- set_setting_default(swish:slave_limit,        10).
 :- set_setting_default(swish:thread_pool_size,   100).
+:- set_setting_default(swish:session_limit,      10).
+:- set_setting_default(swish:peer_limit,         30).
 :- set_setting_default(swish:thread_pool_stacks, [/*stack_limit(1 000 000 000)*/]).
