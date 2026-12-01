@@ -80,7 +80,8 @@ Examples are:
 %       - gitty(update(File,PrevMeta,Meta))
 %         Update File and change meta-data from PrevMeta to Meta.
 %       - gitty(delete(File,Meta))
-%         Delete File that has the given meta data.
+%         Delete File that has the given meta data.  Meta is the
+%         meta data of the current version of File.
 %     * File actions
 %       - file(update(File,Meta))
 %         Update (save) a physical file outside the versioned gitty
@@ -140,20 +141,30 @@ authorize(Action, Id) :-
 %!  approve(+Action, +Id)
 
 approve(gitty(update(_File,PrevMeta,_Meta)), Auth) :- !,
-    storage_meta_property(PrevMeta, modify(Modify)),
-    (   memberchk(any, Modify)
-    ->  true
-    ;   memberchk(login, Modify)
-    ->  user_property(Auth, login(_))
-    ;   storage_meta_property(PrevMeta, identity(Id)),
-        user_property(Auth, identity(Id))
-    ).
+    may_modify(PrevMeta, Auth).
+approve(gitty(delete(_File,PrevMeta)), Auth) :- !,
+    may_modify(PrevMeta, Auth).
 approve(gitty(_), _).
 approve(file(update(_File, _Meta)), Auth) :-
     user_property(Auth, login(local)).
 approve(run(any, _), Auth) :-
     user_property(Auth, login(local)).
 approve(chat(open), _).
+
+%!  may_modify(+Meta, +Auth) is semidet.
+%
+%   True when the user identified by Auth may modify (update or delete)
+%   a file with meta data Meta.
+
+may_modify(Meta, Auth) :-
+    storage_meta_property(Meta, modify(Modify)),
+    (   memberchk(any, Modify)
+    ->  true
+    ;   memberchk(login, Modify)
+    ->  user_property(Auth, login(_))
+    ;   storage_meta_property(Meta, identity(Id)),
+        user_property(Auth, identity(Id))
+    ).
 
 %!  deny(+Action, +Id)
 

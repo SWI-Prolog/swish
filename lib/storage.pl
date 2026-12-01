@@ -299,8 +299,11 @@ storage(put, Request, Options) :-
     ).
 storage(delete, Request, Options) :-
     storage_dir(Dir),
-    meta_data(Dir, _{}, PrevMeta, Meta, Options),
     request_file(Request, Dir, File),
+    gitty_file(Dir, File, Head),
+    gitty_commit(Dir, Head, PrevMeta),
+    meta_data(_{}, Meta0, Options),
+    Meta = Meta0.put(previous, Head),
     authorized(gitty(delete(File,PrevMeta)), Options),
     gitty_update(Dir, File, "", Meta, Commit),
     broadcast(swish(deleted(File, Commit))),
