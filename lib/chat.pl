@@ -139,10 +139,11 @@ start_chat(Request, Options) :-
     check_flooding(Session),
     http_parameters(Request,
                     [ avatar(Avatar0, [optional(true)]),
-                      nickname(NickName, [optional(true)]),
+                      nickname(NickName0, [optional(true)]),
                       reconnect(Token, [optional(true)])
                     ]),
     client_avatar(Avatar0, Avatar),
+    client_nick_name(NickName0, NickName),
     extend_options([ avatar(Avatar),
                      nick_name(NickName),
                      reconnect(Token),
@@ -1261,6 +1262,34 @@ visitor_property(_, Options, anonymous_avatar, Avatar) :-
     option(avatar(Avatar), Options).
 
 
+%!  client_nick_name(?Name0, -Name) is det.
+%
+%   Validate a nick name provided by  the   client.  Name  is the name
+%   with normalized white space if Name0 is   text  of at most 32
+%   characters without control characters, and left unbound otherwise.
+
+client_nick_name(Name0, Name) :-
+    (   atom(Name0) ; string(Name0) ),
+    normalize_space(string(Name1), Name0),
+    string_length(Name1, Len),
+    Len > 0, Len =< 32,
+    \+ ( sub_atom(Name1, _, 1, _, C),
+         char_type(C, cntrl)
+       ),
+    !,
+    Name = Name1.
+client_nick_name(_, _).
+
+%!  wsid_logged_in(+WSID) is semidet.
+%
+%   True if the user of the websocket WSID is logged in.  Logged in
+%   users use the name from their profile.
+
+wsid_logged_in(WSID) :-
+    wsid_session(WSID, Session),
+    http_current_session(Session, profile_id(_)),
+    !.
+
 %!  client_avatar(?Avatar0, -Avatar) is det.
 %
 %   Validate the avatar provided by the  client.   Avatar  is  unified
@@ -1654,10 +1683,15 @@ json_message(Dict, WSID) :-
                },
     chat_broadcast(Message, gitty/File).
 json_message(Dict, WSID) :-
-    _{type: "set-nick-name", name:Name} :< Dict,
+    _{type: "set-nick-name", name:Name0} :< Dict,
     !,
-    wsid_visitor(WSID, Visitor),
-    update_visitor_data(Visitor, _{name:Name}, 'set-nick-name').
+    (   client_nick_name(Name0, Name),
+        nonvar(Name),
+        \+ wsid_logged_in(WSID),
+        wsid_visitor(WSID, Visitor)
+    ->  update_visitor_data(Visitor, _{name:Name}, 'set-nick-name')
+    ;   true
+    ).
 json_message(Dict, WSID) :-
     _{type: "chat-message", docid:DocID} :< Dict,
     !,
