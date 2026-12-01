@@ -227,10 +227,10 @@ accept_chat_(Session, Options, WebSocket) :-
 	    },
     add_redis_consumer(Msg0, Msg),
     AckMsg = UserData.put(Msg),
+    add_redis_consumer(_{type:Reason, visitors:Visitors, wsid:WSID},
+                       JoinMsg),
     (   hub_send(WSID, json(AckMsg))
-    ->  must_succeed(chat_broadcast(UserData.put(_{type:Reason,
-                                                   visitors:Visitors,
-                                                   wsid:WSID}))),
+    ->  must_succeed(chat_broadcast(JoinMsg)),
         debug(chat(websocket), '~w (session ~p, wsid ~p)',
               [Reason, Session, WSID])
     ;   Reason = joined

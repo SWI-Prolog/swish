@@ -565,12 +565,16 @@ user_field(family_name).
 %     - id:ProfileID
 %     - label:Name
 %     A reasonable name for the user
-%     - email:Email
-%     Only present if the match was found on the email.
 %     - hit:hit{key:Key,value:Value}
-%     Field key and value on which the hit was found
+%     Field key and value on which the hit was found.  Not present
+%     if the hit was on the email.
 %     - avatar:Avatar
 %     Avatar URL
+%
+%   Names match on a prefix.  The email only  matches if Query is the
+%   complete address.  Matching  email  on   a  prefix  allows  for
+%   reconstructing the addresses of all users  as this handler is open
+%   to anonymous users.
 
 swish_search:typeahead(user, Query, User, _Options) :-
     current_profile(ProfileID, Attributes),
@@ -584,7 +588,11 @@ swish_search:typeahead(user, Query, User, _Options) :-
 profile_match_query(Query, Pairs, Key) :-
     member(Key-Value, Pairs),
     text(Value),
-    sub_atom_icasechk(Value, 0, Query),
+    (   Key == email
+    ->  string_lower(Value, Lower),
+        string_lower(Query, Lower)
+    ;   sub_atom_icasechk(Value, 0, Query)
+    ),
     !.
 
 text(Value) :-
@@ -602,8 +610,8 @@ user_dict(ProfileID, SearchKey, Attributes, Dict) :-
 user_search_property(ProfileID, _, _, id,    ProfileID).
 user_search_property(ProfileID, _, _, name,  Name) :-
     profile_name(ProfileID, Name).
-user_search_property(_, email,  Attrs, email,  Attrs.get(email)).
 user_search_property(_, Search, Attrs, hit,    hit{key:Search,
-                                                   value:Attrs.get(Search)}).
+                                                   value:Attrs.get(Search)}) :-
+    Search \== email.
 user_search_property(_, _,      Attrs, avatar, Attrs.get(avatar)).
 
