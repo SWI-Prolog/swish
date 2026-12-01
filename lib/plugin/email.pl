@@ -332,7 +332,7 @@ on_mail_link(_Request) :-
 
 :- multifile mail_action/2.
 
-mail_action(swish_email:verify_email(_), swish_email:verified_email(_,_)).
+mail_action(swish_email:verify_email(_,_), swish_email:verified_email(_,_)).
 
 is_mail_action(Action, Reply) :-
     mail_action(ActionT, ReplyT),
@@ -409,18 +409,43 @@ email_verify(User, Old, New) -->
 
 confirm_link(User, New) -->
     email_action_link(["Verify email as ", New], verified_email(User, New),
-                      verify_email(User), []).
+                      verify_email(User, New), []).
 
-verify_email(User) :-
-    set_profile(User, email_verified(true)).
+%!  verify_email(+User, +Email) is det.
+%
+%   Mark the email address of User as verified, provided it is still
+%   Email.  If the user changed the address after this verification
+%   mail was sent, the link must not verify the new address.
+
+verify_email(User, Email) :-
+    (   profile_property(User, email(Current)),
+        Current == Email
+    ->  set_profile(User, email_verified(true))
+    ;   true
+    ).
 
 verified_email(User, NewEmail, _Request) :-
+    profile_property(User, email(Current)),
+    Current == NewEmail,
+    profile_property(User, email_verified(true)),
+    !,
     reply_html_page(
         email_confirmation,
         title('SWISH -- Email verified'),
         [ \email_style,
           \dear(User),
           p(['Your email address ', \mailto(NewEmail), ' has been verified.']),
+          \signature
+        ]).
+verified_email(User, NewEmail, _Request) :-
+    reply_html_page(
+        email_confirmation,
+        title('SWISH -- Email not verified'),
+        [ \email_style,
+          \dear(User),
+          p(['The email address ', \mailto(NewEmail), ' could not be \c
+              verified because it is no longer the email address of \c
+              your profile.']),
           \signature
         ]).
 

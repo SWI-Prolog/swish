@@ -183,7 +183,7 @@ redis_send_queued_mails(Server, Key) :-
     ).
 
 send_queued(notify(Profile, DocID, Action, Status)) :-
-    profile_property(Profile, email(Email)),
+    notification_email(Profile, Email),
     profile_property(Profile, email_notifications(When)),
     When \== never, !,
     (   catch(send_notification_mail(Profile, DocID, Email, Action),
@@ -513,7 +513,7 @@ profile_user_property(ProfileID, Commit, avatar,     Avatar) :-
 %   @tbd: if sending fails, should we queue the message?
 
 notify_by_mail(Profile, DocID, Action, Options) :-
-    profile_property(Profile, email(Email)),
+    notification_email(Profile, Email),
     profile_property(Profile, email_notifications(When)),
     When \== never,
     must_notify(Action, Options),
@@ -523,6 +523,16 @@ notify_by_mail(Profile, DocID, Action, Options) :-
     ;   debug(notify(email), 'Queing notification mail to ~p', [Profile]),
         queue_event(Profile, DocID, Action)
     ).
+
+%!  notification_email(+Profile, -Email) is semidet.
+%
+%   Email is the verified email address of Profile.  We do not send
+%   notifications to addresses that are not verified, as anyone can
+%   enter any address in their profile.
+
+notification_email(Profile, Email) :-
+    profile_property(Profile, email(Email)),
+    profile_property(Profile, email_verified(true)).
 
 must_notify(chat(Message), Options) :- !,
     memberchk(chat, Options),
