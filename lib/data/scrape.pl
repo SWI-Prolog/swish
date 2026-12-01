@@ -45,6 +45,8 @@
 :- use_module(library(error)).
 
 :- use_module('../data_source').
+:- use_module('../url_fetch').
+:- use_module(library(lists)).
 
 /** <module> Scrape data from XML and HTML pages
 */
@@ -79,11 +81,13 @@ scrape(URL, Proj, DOM, Convert, Options, _Hash) :-
     throw(error(failure_error(scrape(URL, Proj, DOM, Convert, Options)))).
 
 load_page(URL, DOM, Version, Options) :-
+    url_fetch_options(FetchOptions),
+    append(FetchOptions, Options, HTTPOptions),
     setup_call_catcher_cleanup(
         ( http_open(URL, Pair,
                     [ header(last_modified, LastModified),
                       header(etag, Etag)
-                    | Options
+                    | HTTPOptions
                     ]),
           stream_pair(Pair, In0, Out),
           close(Out),

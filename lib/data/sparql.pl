@@ -39,6 +39,10 @@
 :- use_module(library(option)).
 
 :- use_module('../data_source').
+:- use_module('../url_fetch').
+:- use_module(library(apply)).
+:- use_module(library(error)).
+:- use_module(library(lists)).
 
 /** <module> Data source handler for SPARQL endpoints
 
@@ -63,7 +67,14 @@ swish_data_source:source(sparql(Query, Options),
 
 :- public import_sparql/3.
 
-import_sparql(Query, Options, Hash) :-
+import_sparql(Query, Options0, Hash) :-
+    exclude(safe_option, Options0, UnSafe),
+    (   UnSafe == []
+    ->  true
+    ;   permission_error(use, sparql_options, UnSafe)
+    ),
+    url_fetch_options(FetchOptions),
+    append(Options0, FetchOptions, Options),
     add_varnames(Options, VarNames, Options1),
     State = state(-),
     setup_call_catcher_cleanup(
@@ -88,6 +99,22 @@ finalize(Reason, Hash, state(Signature), Action) :-
     ;   throw(error(failure_error(Action)))
     ).
 
+
+%!  safe_option(+Option) is semidet.
+%
+%   Options from the user that  may   be  passed  to sparql_query/3. In
+%   particular, options that affect where and how the HTTP request is
+%   made (e.g., `unix_socket`, `proxy`, `method`) are not allowed.
+
+safe_option(endpoint(_)).
+safe_option(scheme(_)).
+safe_option(host(_)).
+safe_option(port(_)).
+safe_option(path(_)).
+safe_option(search(_)).
+safe_option(variable_names(_)).
+safe_option(timeout(_)).
+safe_option(request_header(_)).
 
 add_varnames(Options, VarNames, Options) :-
     option(variable_names(VarNames), Options),

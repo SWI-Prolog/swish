@@ -45,6 +45,7 @@
 :- use_module(library(hash_stream)).
 
 :- use_module('../data_source').
+:- use_module('../url_fetch').
 
 /** <module> Data source handler for CSV data
 
@@ -75,11 +76,13 @@ swish_data_source:source(csv(URL, Options),
 
 import_csv(URL, Options, Hash) :-
     input_format(URL, Options, Filters, Options1),
+    url_fetch_options(FetchOptions),
     setup_call_catcher_cleanup(
         (   http_open(URL, HTTPIO,
                       [ header(content_type, ContentType),
                         header(last_modified, LastModified),
                         header(etags, Etag)
+                      | FetchOptions
                       ]),
             stream_pair(HTTPIO, In0, Out),
             (   var(Out)

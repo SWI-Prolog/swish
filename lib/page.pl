@@ -49,6 +49,7 @@
 	    swish_css//0
 	  ]).
 :- use_module(library(http/http_open)).
+:- use_module(url_fetch).
 :- use_module(library(http/http_dispatch)).
 :- use_module(library(http/http_parameters)).
 :- use_module(library(http/http_header)).
@@ -703,6 +704,7 @@ download_source(Source0, Source, Options) :-
 	).
 
 download_href(HREF, Source, Options) :-
+	url_fetch_options(FetchOptions),
 	option(timeout(TMO), Options, 10),
 	option(max_length(MaxLen), Options, 1_000_000),
 	catch(call_with_time_limit(
@@ -710,6 +712,7 @@ download_href(HREF, Source, Options) :-
 		  setup_call_cleanup(
 		      http_open(HREF, In,
 				[ cert_verify_hook(cert_accept_any)
+				| FetchOptions
 				]),
 		      read_source(In, MaxLen, Source, Options),
 		      close(In))),
