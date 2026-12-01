@@ -689,7 +689,7 @@ unsubscribe_options(ProfileID, DocID, _) -->
 nofollow_link(ProfileID, DocID, What) -->
     email_action_link(\nofollow_link_label(What),
                       nofollow_page(ProfileID, DocID, What),
-                      nofollow(ProfileID, DocID, What),
+                      nofollow(DocID, ProfileID, What),
                       []).
 
 :- multifile swish_email:mail_action/2.
