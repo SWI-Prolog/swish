@@ -56,6 +56,11 @@ define([ "jquery", "config", "utils", "bloodhound", "typeahead", "chat" ],
 (function($) {
   var pluginName = 'search';
 
+  /* Make text safe for use as a CSS class name in HTML */
+  function classToken(text) {
+    return String(text||"").replace(/[^A-Za-z0-9_-]/g, "");
+  }
+
   /** @lends $.fn.search */
   var methods = {
     /**
@@ -99,10 +104,10 @@ define([ "jquery", "config", "utils", "bloodhound", "typeahead", "chat" ],
 	  }
 
 	  var str = "<div class=\"tt-match file type-icon "
-		  + filetype(f.name)
+		  + classToken(filetype(f.name))
 		  + "\">"
 		  + "<span class=\"tt-label\">"
-		  + utils.htmlEncode(filebase(f.name));
+		  + utils.htmlEncode(filebase(f.name))
 		  + "</span>";
 
 	  if ( f.tags ) {
@@ -152,7 +157,7 @@ define([ "jquery", "config", "utils", "bloodhound", "typeahead", "chat" ],
 	    var ext = hit.file.split('.').pop();
 	    currentFile = hit.file;
 	    currentAlias = hit.alias;
-	    str = "<div class=\"tt-file-header type-icon "+ext+"\">"
+	    str = "<div class=\"tt-file-header type-icon "+classToken(ext)+"\">"
 		+ "<span class=\"tt-path-file\">"
 		+ utils.htmlEncode(hit.file)
 		+ "</span>"
@@ -191,7 +196,7 @@ define([ "jquery", "config", "utils", "bloodhound", "typeahead", "chat" ],
 	  if ( hit.file != currentFile || hit.alias != currentAlias ) {
 	    currentFile = hit.file;
 	    currentAlias = hit.alias;
-	    str = "<div class=\"tt-file-header type-icon "+hit.ext+"\">"
+	    str = "<div class=\"tt-file-header type-icon "+classToken(hit.ext)+"\">"
 		+ "<span class=\"tt-path-alias\">"
 		+ utils.htmlEncode(hit.alias)
 		+ "</span>(<span class=\"tt-path-file\">"
