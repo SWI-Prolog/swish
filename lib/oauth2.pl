@@ -47,6 +47,8 @@
 :- use_module(library(http/http_host)).
 :- use_module(library(http/http_wrapper)).
 :- use_module(library(http/http_header)).
+:- use_module(library(http/http_session)).
+:- use_module(library(crypto), [crypto_n_random_bytes/2]).
 :- use_module(library(http/html_write)).
 :- use_module(library(http/json)).
 :- use_module(library(base64)).
@@ -191,8 +193,7 @@ oauth2_redirect_uri(ServerID, URI) :-
 
 	claims_attrs(ServerID, ClaimAttrs),
 	anti_forgery_state(AntiForgery),
-	get_time(Now),
-	asserta(forgery_state(AntiForgery, ServerID, RedirectURI, Now)),
+	save_forgery_state(AntiForgery, ServerID),
 
 	uri_extend(ServerURI, Path,
 		   [ response_type(code),
@@ -227,7 +228,7 @@ oauth2_reply(Request, Options) :-
 	(   nonvar(AuthCode),
 	    nonvar(State)
 	->  debug(oauth, 'Code: ~p', [AuthCode]),
-	    validate_forgery_state(State, _ServerID, _Redirect),
+	    validate_forgery_state(State, ServerID),
 	    debug(oauth, 'State: OK', []),
 	    oauth2_token_details(ServerID, AuthCode, TokenInfo),
 	    call_login(Request, ServerID, TokenInfo)
@@ -458,17 +459,34 @@ http_options(_, []).
 		 *      ANTI FORGERY STATE	*
 		 *******************************/
 
-:- dynamic forgery_state/4.
+%	The anti forgery state is stored in   the HTTP session, such that
+%	the reply from the identity provider is only accepted from the
+%	browser that started the login, for the same server and within
+%	forgery_state_timeout/1 seconds.
 
-validate_forgery_state(State, Site, Redirect) :-
-	(   forgery_state(State, Site, Redirect, Stamp)
-	->  retractall(forgery_state(State, Site, Redirect, Stamp))
+forgery_state_timeout(600).
+
+save_forgery_state(State, ServerID) :-
+	http_open_session(_SessionID, []),
+	get_time(Now),
+	http_session_assert(oauth2_state(State, ServerID, Now)).
+
+validate_forgery_state(State, ServerID) :-
+	atom_string(StateA, State),
+	(   http_in_session(_SessionID),
+	    http_session_retract(oauth2_state(StateA, ServerID, Stamp))
+	->  get_time(Now),
+	    forgery_state_timeout(Timeout),
+	    (   Now - Stamp =< Timeout
+	    ->  true
+	    ;   throw(http_reply(not_acceptable('Login expired')))
+	    )
 	;   throw(http_reply(not_acceptable('Invalid state parameter')))
 	).
 
 anti_forgery_state(State) :-
-	Rand is random(1<<100),
-	variant_sha1(Rand, State).
+	crypto_n_random_bytes(16, Bytes),
+	hex_bytes(State, Bytes).
 
 
 		 /*******************************
