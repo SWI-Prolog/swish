@@ -107,10 +107,18 @@ add_charset(_, Enc, Enc).
 
 %!	download(+Request)
 %
-%	Handle a download request.  The content is always served as an
+%	Handle a download request.  The client chooses the content type,
+%	so this could serve JavaScript.  We refuse requests to load a
+%	_service worker_, which could otherwise control pages below the
+%	download location.  The content is always served as an
 %	attachment, such that the content type cannot be used to make
 %	the browser render (HTML) content on the SWISH origin.
 
+download(Request) :-
+	memberchk(service_worker(_), Request),
+	!,
+	option(path(Path), Request),
+	throw(http_reply(forbidden(Path))).
 download(Request) :-
 	http_parameters(Request,
 			[ uuid(UUID, []),
