@@ -53,6 +53,8 @@
 :- use_module(library(http/http_session)).
 
 :- use_module('../config', []).
+:- use_module('../authenticate').
+:- use_module('../pep').
 
 :- multifile
     swish_config:login/2,
@@ -319,8 +321,13 @@ current_user_info(Request, Info) :-
     swish_config:user_info(Request, _Server, UserInfo),
     (   swish_config:user_profile(Request, Profile)
     ->  copy_fields([identity_provider, auth_method, logout_url],
-                    UserInfo, Profile, Info)
-    ;   Info = UserInfo
+                    UserInfo, Profile, Info0)
+    ;   Info0 = UserInfo
+    ),
+    (   authenticate(Request, Identity),
+        unsandboxed(Identity)
+    ->  Info = Info0.put(unsandboxed, true)
+    ;   Info = Info0
     ).
 
 copy_fields([], _From, Dict, Dict).

@@ -525,13 +525,23 @@ swish_options(Options) -->
 		   window.swish = window.swish||{};
 		   window.swish.option = window.swish.option||{};
 		  |}),
-	swish_options([show_beware, preserve_state], Options).
+	swish_options([show_beware, preserve_state, unsandboxed], Options).
 
 swish_options([], _) --> [].
 swish_options([H|T], Options) -->
 	swish_option(H, Options),
 	swish_options(T, Options).
 
+swish_option(unsandboxed, Options) -->
+	!,
+	(   { option(identity(Auth), Options),
+	      unsandboxed(Auth)
+	    }
+	->  js_script({|javascript||
+		       window.swish.option.unsandboxed = true;
+		       |})
+	;   []
+	).
 swish_option(Name, Options) -->
 	{ Opt =.. [Name,Val],
 	  option(Opt, Options),

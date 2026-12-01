@@ -35,6 +35,7 @@
 
 :- module(swish_pep,
           [ authorized/2,               % +Action, +Options
+            unsandboxed/1,              % +Identity
             ws_authorized/2             % +Action, +WSID
           ]).
 :- use_module(library(debug)).
@@ -108,6 +109,14 @@ authorized(Action, Options) :-
         option(path(Path), Request),
         throw(http_reply(forbidden(Path)))
     ).
+
+%!  unsandboxed(+Identity) is semidet.
+%
+%   True when the user identified by Identity may run non-sandboxed
+%   code in the SWISH application.
+
+unsandboxed(Identity) :-
+    authorize(run(any, swish), Identity).
 
 %!  ws_authorized(+Action, +WSUser) is semidet.
 %
