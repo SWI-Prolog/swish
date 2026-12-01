@@ -68,6 +68,7 @@
 :- use_module(library(aggregate)).
 :- use_module(library(redis)).
 :- use_module(library(solution_sequences)).
+:- use_module(library(thread_pool)).
 
 :- use_module(storage).
 :- use_module(gitty).
@@ -1301,7 +1302,14 @@ avatar_property(_Avatar, Source, avatar_source, Source).
                  *         NOBLE AVATAR         *
                  *******************************/
 
-:- http_handler(swish('avatar/'), reply_avatar, [id(avatar), prefix]).
+:- http_handler(swish('avatar/'), reply_avatar,
+                [id(avatar), prefix, spawn(swish_avatar)]).
+
+:- multifile thread_pool:create_pool/1.
+
+% Generating avatars is expensive. Limit the concurrency.
+thread_pool:create_pool(swish_avatar) :-
+    thread_pool_create(swish_avatar, 2, [backlog(20)]).
 
 %!  reply_avatar(+Request)
 %

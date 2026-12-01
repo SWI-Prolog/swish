@@ -40,6 +40,7 @@
 :- use_module(library(http/html_write)).
 :- use_module(library(git)).
 :- use_module(library(apply)).
+:- use_module(library(thread_pool)).
 
 :- use_module(version).
 :- use_module(markdown).
@@ -52,7 +53,14 @@ file is not loaded by default for security reasons.
 */
 
 :- http_handler(swish(versions),  versions,  [id(versions)]).
-:- http_handler(swish(changes),   changes,   [id(changes)]).
+:- http_handler(swish(changes),   changes,
+                [id(changes), spawn(swish_changes)]).
+
+:- multifile thread_pool:create_pool/1.
+
+% Computing changes runs git.  Limit the concurrency.
+thread_pool:create_pool(swish_changes) :-
+    thread_pool_create(swish_changes, 2, [backlog(10)]).
 :- http_handler(swish(changelog), changelog, [id(changelog)]).
 
 versions(_Request) :-

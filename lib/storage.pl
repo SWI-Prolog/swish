@@ -70,6 +70,7 @@
 :- use_module(library(dcg/basics)).
 :- use_module(library(pcre)).
 :- use_module(library(pengines_io)).
+:- use_module(library(thread_pool)).
 
 :- use_module(page).
 :- use_module(gitty).
@@ -103,7 +104,13 @@ their own version.
                 [ id(web_storage), prefix ]).
 :- http_handler(swish('source_list'),
                 source_list,
-                [ id(source_list) ]).
+                [ id(source_list), spawn(swish_search) ]).
+
+:- multifile thread_pool:create_pool/1.
+
+% Searching the store may scan all files.  Limit the concurrency.
+thread_pool:create_pool(swish_search) :-
+    thread_pool_create(swish_search, 4, [backlog(20)]).
 :- http_handler(swish('source_modified'),
                 source_modified,
                 [ id(source_modified) ]).
