@@ -58,7 +58,6 @@
 :- use_module(library(http/http_parameters)).
 :- use_module(library(http/http_json)).
 :- use_module(library(http/http_cors)).
-:- use_module(library(http/mimetype)).
 :- use_module(library(lists)).
 :- use_module(library(settings)).
 :- use_module(library(random)).
@@ -231,7 +230,8 @@ storage(get, Request, Options) :-
 storage(post, Request, Options) :-
     http_read_json_dict(Request, Dict),
     option(data(Data), Dict, ""),
-    option(type(Type), Dict, pl),
+    option(type(Type0), Dict, pl),
+    upload_type(Type0, Type),
     storage_dir(Dir),
     meta_data(Dir, Dict, _, Meta, Options),
     (   atom_string(Base, Dict.get(meta).get(name))
@@ -308,6 +308,36 @@ storage(delete, Request, Options) :-
 
 writeable(File) :-
     \+ file_name_extension(_, lnk, File).
+
+%!  upload_type(+Type0, -Type:atom) is det.
+%
+%   Verify that Type0, the  file  type  (extension)   of  a  new file,
+%   is a type SWISH can handle.  These are Prolog programs, notebooks,
+%   permalinks and types added by the client configuration `tab_types`.
+%   Other types are refused, notably to avoid storing HTML or SVG files
+%   that would be served from the SWISH origin.
+%
+%   @throws http_reply(bad_request(illegal_type(Type0)))
+
+upload_type(Type0, Type) :-
+    (   (atom(Type0) ; string(Type0)),
+        atom_string(Type, Type0),
+        storage_type(Type)
+    ->  true
+    ;   throw(http_reply(bad_request(illegal_type(Type0))))
+    ).
+
+storage_type(pl).
+storage_type(swinb).
+storage_type(lnk).
+storage_type(Type) :-
+    swish_config(tab_types, TabTypes),
+    is_list(TabTypes),
+    member(TabType, TabTypes),
+    is_dict(TabType),
+    atom_string(Type, TabType.get(dataType)),
+    forall(sub_atom(Type, _, 1, _, C), char_type(C, alnum)),
+    !.
 
 %!  update_error(+Error, +Storage, +Data, +File, +URL)
 %
@@ -489,9 +519,9 @@ storage_get(swish, Dir, Type, FileOrHash, Request) :-
                ],
                Request).
 storage_get(raw, Dir, Type, FileOrHash, _Request) :-
-    gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta),
-    file_mime_type(Meta.name, MIME),
-    format('Content-type: ~w~n~n', [MIME]),
+    gitty_data_or_default(Dir, Type, FileOrHash, Code, _Meta),
+    format('Content-type: text/plain; charset=UTF-8~n'),
+    format('X-Content-Type-Options: nosniff~n~n'),
     format('~s', [Code]).
 storage_get(json, Dir, Type, FileOrHash, _Request) :-
     gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta),
@@ -1441,3 +1471,5 @@ notify_event(created(File, Commit)) :-
 
 prolog:message(moved_old_store(Old, New)) -->
     [ 'Moving SWISH file store from ~p to ~p'-[Old, New] ].
+prolog:message(illegal_type(Type)) -->
+    [ 'SWISH cannot store files of type ~p'-[Type] ].
