@@ -69,7 +69,7 @@ config has the following properties:
 
 :- http_set_session_options([create(noauto)]).
 
-:- http_handler(swish(logout), unity_logout, []).
+:- http_handler(swish(logout), unity_logout, [method(post)]).
 
 swish_config:login_item(unity, 10-Item) :-
     http_absolute_location(icons('unity.png'), Img, []),

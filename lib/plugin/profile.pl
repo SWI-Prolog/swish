@@ -98,9 +98,9 @@ profile:
 */
 
 :- http_handler(swish(user_profile),   user_profile,   [id(user_profile)]).
-:- http_handler(swish(save_profile),   save_profile,   []).
-:- http_handler(swish(update_profile), update_profile,   []).
-:- http_handler(swish(delete_profile), delete_profile, []).
+:- http_handler(swish(save_profile),   save_profile,   [method(post)]).
+:- http_handler(swish(update_profile), update_profile, [method(post)]).
+:- http_handler(swish(delete_profile), delete_profile, [method(post)]).
 
 
 :- multifile

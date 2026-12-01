@@ -75,7 +75,7 @@ this module:
 
 :- http_set_session_options([create(noauto)]).
 
-:- http_handler(swish(logout), stackexchange_logout, []).
+:- http_handler(swish(logout), stackexchange_logout, [method(post)]).
 
 %!  oauth2:server_attribute(?ServerID, ?Attribute, ?Value)
 %

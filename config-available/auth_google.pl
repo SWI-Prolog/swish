@@ -73,7 +73,7 @@ module:
 
 :- http_set_session_options([create(noauto)]).
 
-:- http_handler(swish(logout), google_logout, []).
+:- http_handler(swish(logout), google_logout, [method(post)]).
 
 swish_config:login_item(google, 10-Item) :-
     http_absolute_location(icons('social_google_box.png'), Img, []),

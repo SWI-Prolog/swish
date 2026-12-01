@@ -281,6 +281,7 @@ define([ "jquery", "config", "preferences", "links", "form", "backend",
 	    if ( button.data("form_data") == false ) {
 	      backend.ajax(
 		{ url: button.data("action"),
+		  type: "POST",
 		  success: function(obj) {
 		    button.closest(".modal").modal('hide');
 		    if ( options.onreply )

@@ -71,7 +71,7 @@ module:
 
 :- http_set_session_options([create(noauto)]).
 
-:- http_handler(swish(logout), scz_logout, []).
+:- http_handler(swish(logout), scz_logout, [method(post)]).
 
 swish_config:login_item(scz, 10-Item) :-
     http_absolute_location(icons('eduGAIN.png'), Img, []),
