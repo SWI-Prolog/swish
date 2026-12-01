@@ -154,7 +154,9 @@ approve(chat(open), _).
 %!  may_modify(+Meta, +Auth) is semidet.
 %
 %   True when the user identified by Auth may modify (update or delete)
-%   a file with meta data Meta.
+%   a file with meta data Meta.  `owner` refers to the owner of the
+%   file (see storage_meta_property/2), not the author of the last
+%   version.
 
 may_modify(Meta, Auth) :-
     storage_meta_property(Meta, modify(Modify)),
@@ -162,7 +164,7 @@ may_modify(Meta, Auth) :-
     ->  true
     ;   memberchk(login, Modify)
     ->  user_property(Auth, login(_))
-    ;   storage_meta_property(Meta, identity(Id)),
+    ;   storage_meta_property(Meta, owner(Id)),
         user_property(Auth, identity(Id))
     ).
 

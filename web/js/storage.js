@@ -502,9 +502,8 @@ define([ "jquery", "config", "modal", "form", "gitty",
       { modify = ["any", "login", "owner"];
       }
 
-      if ( profile.identity ) {
-	canmodify = (profile.identity == meta.identity ||
-		     !(meta.identity||meta.user));
+      if ( profile.identity ) {		// only the owner can change access
+	canmodify = (!meta.owner_id || profile.identity == meta.owner_id);
       } else {
 	canmodify = false;
       }
@@ -520,7 +519,9 @@ define([ "jquery", "config", "modal", "form", "gitty",
 	    profile.identity ? undefined :
 			       form.fields.hidden("avatar", profile.avatar),
 	    form.fields.fileName(fork ? null: data.file,
-				 meta.public, meta.example),
+				 meta.public, meta.example,
+				 undefined,
+				 update && !fork && !canmodify),
 	    form.fields.title(meta.title),
 	    form.fields.author(author, profile.identity),
 	    update ? form.fields.commit_message() : undefined,

@@ -233,7 +233,8 @@ storage(post, Request, Options) :-
     option(type(Type0), Dict, pl),
     upload_type(Type0, Type),
     storage_dir(Dir),
-    meta_data(Dir, Dict, _, Meta, Options),
+    meta_data(Dir, Dict, _, Meta0, Options),
+    create_owner(Meta0, Meta),
     (   atom_string(Base, Dict.get(meta).get(name))
     ->  file_name_extension(Base, Type, File),
         (   authorized(gitty(create(File,named,Meta)), Options),
@@ -277,7 +278,9 @@ storage(put, Request, Options) :-
     ;   option(path(Path), Request),
         throw(http_reply(forbidden(Path)))
     ),
-    meta_data(Dir, Dict, PrevMeta, Meta, Options),
+    meta_data(Dir, Dict, _, Meta0, Options),
+    gitty_commit(Dir, File, PrevMeta),
+    access_meta(Dir, PrevMeta, Meta0, Meta),
     storage_url(File, URL),
     authorized(gitty(update(File,PrevMeta,Meta)), Options),
     catch(gitty_update(Dir, File, Data, Meta, Commit),
@@ -311,6 +314,92 @@ storage(delete, Request, Options) :-
 
 writeable(File) :-
     \+ file_name_extension(_, lnk, File).
+
+%!  create_owner(+Meta0, -Meta) is det.
+%
+%   If a file is created by a user  with an identity, record this user
+%   as owner of the file in the key `owner_id`.
+
+create_owner(Meta0, Meta) :-
+    Id = Meta0.get(identity),
+    !,
+    Meta = Meta0.put(owner_id, Id).
+create_owner(Meta, Meta).
+
+%!  access_meta(+Dir, +PrevMeta, +Meta0, -Meta) is det.
+%
+%   Only the owner of a file may  change   who  may modify it (`modify`)
+%   and whether it is `public`. If  the   current  user is not the owner,
+%   these keys are removed from  Meta0,  such   that  the  new  version
+%   inherits them from the previous one.  The owner is the first user
+%   with an identity in the history of the file (see file_owner/3). If
+%   the file has no owner, a user with   an identity that saves the file
+%   becomes the owner.
+
+access_meta(Dir, PrevMeta, Meta0, Meta) :-
+    (   file_owner(Dir, PrevMeta, Owner)
+    ->  (   Owner == Meta0.get(identity)
+        ->  Meta1 = Meta0
+        ;   del_access(Meta0, Meta1)
+        )
+    ;   Id = Meta0.get(identity)
+    ->  Owner = Id,
+        Meta1 = Meta0
+    ;   del_access(Meta0, Meta1)
+    ),
+    (   nonvar(Owner)
+    ->  Meta = Meta1.put(owner_id, Owner)
+    ;   Meta = Meta1
+    ).
+
+del_access(Meta0, Meta) :-
+    del_dict_if(modify, Meta0, Meta1),
+    del_dict_if(public, Meta1, Meta).
+
+del_dict_if(Key, Dict0, Dict) :-
+    del_dict(Key, Dict0, _, Dict),
+    !.
+del_dict_if(_, Dict, Dict).
+
+%!  file_owner(+Dir, +Meta, -Owner) is semidet.
+%
+%   Owner is the identity of the owner of  the file whose (latest) commit
+%   is Meta.  This is the value of the key `owner_id` or, for files
+%   created before this key was introduced, the oldest identity in the
+%   history of the file.
+
+file_owner(_Dir, Meta, Owner) :-
+    Owner = Meta.get(owner_id),
+    !.
+file_owner(Dir, Meta, Owner) :-
+    history_owner(Dir, Meta, -, Owner),
+    Owner \== (-).
+
+history_owner(Dir, Meta, Owner0, Owner) :-
+    (   Id = Meta.get(identity)
+    ->  Owner1 = Id
+    ;   Owner1 = Owner0
+    ),
+    (   Prev = Meta.get(previous),
+        gitty_commit(Dir, Prev, PrevMeta)
+    ->  history_owner(Dir, PrevMeta, Owner1, Owner)
+    ;   Owner = Owner1
+    ).
+
+%!  add_owner(+Dir, +Meta0, -Meta) is det.
+%
+%   Add `owner_id` to the meta data if it is not there and we can
+%   determine it from the history.  Used to tell the client who may
+%   change the access rights.
+
+add_owner(_Dir, Meta, Meta) :-
+    _ = Meta.get(owner_id),
+    !.
+add_owner(Dir, Meta0, Meta) :-
+    file_owner(Dir, Meta0, Owner),
+    !,
+    Meta = Meta0.put(owner_id, Owner).
+add_owner(_, Meta, Meta).
 
 %!  upload_type(+Type0, -Type:atom) is det.
 %
@@ -512,7 +601,8 @@ storage_get(Request, Format, Options) :-
     broadcast(swish(download(Dir, FileOrHash, Format))).
 
 storage_get(swish, Dir, Type, FileOrHash, Request) :-
-    gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta),
+    gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta0),
+    add_owner(Dir, Meta0, Meta),
     chat_count(Meta, Count),
     swish_show([ code(Code),
                  file(FileOrHash),
@@ -527,7 +617,8 @@ storage_get(raw, Dir, Type, FileOrHash, _Request) :-
     format('X-Content-Type-Options: nosniff~n~n'),
     format('~s', [Code]).
 storage_get(json, Dir, Type, FileOrHash, _Request) :-
-    gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta),
+    gitty_data_or_default(Dir, Type, FileOrHash, Code, Meta0),
+    add_owner(Dir, Meta0, Meta),
     chat_count(Meta, Count),
     JSON0 = json{data:Code, meta:Meta, chats:_{total:Count}},
     (   open_hook(json, JSON0, JSON)
@@ -687,7 +778,10 @@ storage_commit(Hash, Meta) :-
 %
 %     - peer(Atom)
 %     Peer address that last saved the file
-%     -
+%     - owner(Identity)
+%     Identity of the owner of the file.  See file_owner/3.
+%     - modify(List)
+%     Who may save a new version.  Default `[any,login,owner]`.
 
 storage_meta_property(Meta, Property) :-
     current_meta_property(Property, How),
@@ -696,6 +790,12 @@ storage_meta_property(Meta, Property) :-
 meta_property(Property, dict, Identity) :-
     Property =.. [Name,Value],
     Value = Identity.get(Name).
+meta_property(owner(Owner), _, Meta) :-
+    (   Owner0 = Meta.get(owner_id)
+    ->  Owner = Owner0
+    ;   storage_dir(Dir),
+        file_owner(Dir, Meta, Owner)
+    ).
 meta_property(modify(Modify), _, Meta) :-
     (   Modify0 = Meta.get(modify)
     ->  Modify = Modify0
@@ -709,6 +809,7 @@ current_meta_property(author(_String),   dict).
 current_meta_property(identity(_String), dict).
 current_meta_property(avatar(_String),   dict).
 current_meta_property(modify(_List),     derived).
+current_meta_property(owner(_Identity),  derived).
 
 %!  storage_store_term(+Term, -Hash) is det.
 %!  storage_load_term(+Hash, -Term) is det.

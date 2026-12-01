@@ -201,7 +201,7 @@ define([ "jquery", "config", "modal", "laconic", "tagmanager" ],
     },
 
     fields: {
-      fileName: function(name, public, example, disabled) {
+      fileName: function(name, public, example, disabled, publicDisabled) {
 	var labeltext;
 	var empty = "(leave empty for generated random name)"
 	var fork, input;
@@ -221,7 +221,8 @@ define([ "jquery", "config", "modal", "laconic", "tagmanager" ],
 				              title:"If checked, other users can find this program"
 				             },
 					     checkbox("public",
-						      { checked: public
+						      { checked: public,
+							disabled: publicDisabled
 						      })),
 				   community_examples ?
 				   $.el.span({class:"input-group-addon",
@@ -715,6 +716,7 @@ define([ "jquery", "config", "modal", "laconic", "tagmanager" ],
     var attrs = {name:name, type:"checkbox"};
     options = options||{};
     if ( options.checked ) attrs.checked = "checked";
+    if ( options.disabled) attrs.disabled = "disabled";
     if ( options.title   ) attrs.title	 = options.title;
     return $.el.input(attrs);
   }
