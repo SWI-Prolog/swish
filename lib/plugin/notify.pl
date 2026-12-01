@@ -692,6 +692,11 @@ nofollow_link(ProfileID, DocID, What) -->
                       nofollow(ProfileID, DocID, What),
                       []).
 
+:- multifile swish_email:mail_action/2.
+
+swish_email:mail_action(swish_notify:nofollow(_,_,_),
+                        swish_notify:nofollow_page(_,_,_)).
+
 nofollow_link_label([chat])         --> html(chats).
 nofollow_link_label([update])       --> html(updates).
 nofollow_link_label([chat, update]) --> html('all notifications').
