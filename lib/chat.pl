@@ -992,7 +992,8 @@ update_visitor_data(TmpUser, Data, Reason) :-
     (   visitor_data(TmpUser, Old)
     ;   Old = v{}
     ),
-    copy_profile([name,avatar,email], Data, Old, New),
+    copy_profile([name,avatar,email], Data, Old, New0),
+    New = New0.put(logged_in, true),
     set_visitor_data(TmpUser, New, Reason).
 update_visitor_data(TmpUser, _{name:Name}, 'set-nick-name') :-
     !,
@@ -1202,15 +1203,21 @@ add_user_details(Message, Enriched) :-
 %!  public_user_data(+UID, -Public:dict) is det.
 %
 %   True when Public provides the   information  we publically share
-%   about UID. This is currently the name and avatar.
+%   about UID. This is currently the name and avatar, and `anonymous`
+%   if the user is not logged in, such that clients can show that the
+%   name is not verified.
 
 public_user_data(UID, Public) :-
     visitor_data(UID, Data),
     (   _{name:Name, avatar:Avatar} :< Data
-    ->  Public = _{name:Name, avatar:Avatar}
+    ->  Public0 = _{name:Name, avatar:Avatar}
     ;   _{avatar:Avatar} :< Data
-    ->  Public = _{avatar:Avatar}
-    ;   Public = _{}
+    ->  Public0 = _{avatar:Avatar}
+    ;   Public0 = _{}
+    ),
+    (   Data.get(logged_in) == true
+    ->  Public = Public0
+    ;   Public = Public0.put(anonymous, true)
     ).
 
 %!  get_visitor_data(-Data:dict, +Options) is det.
@@ -1256,6 +1263,8 @@ visitor_property(Identity, Options, Name, Value) :-
     ;   noble_avatar_url(Avatar, Options),
         avatar_property(Avatar, generated, Name, Value)
     ).
+visitor_property(Identity, _, logged_in, true) :-
+    user_property(Identity, profile_id(_)).
 visitor_property(_, Options, anonymous_name, Name) :-
     option(nick_name(Name), Options).
 visitor_property(_, Options, anonymous_avatar, Avatar) :-

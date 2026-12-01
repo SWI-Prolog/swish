@@ -331,9 +331,11 @@ var MAX_RECONNECT_DELAY = 300000;
       }
 
       if ( e.name ) {
-	li.prop('title', e.name);
+	var name = e.anonymous ? anonymousName(e.name) : e.name;
+
+	li.prop('title', li.hasClass("myself") ? e.name : name);
 	if ( e.reason == 'set-nick-name' ) {
-	  e.html = "Named <i>"+utils.htmlEncode(e.name)+"</i>";
+	  e.html = "Named <i>"+utils.htmlEncode(name)+"</i>";
 	  this.chat('notifyUser', e);
 	}
       }
@@ -691,6 +693,14 @@ var MAX_RECONNECT_DELAY = 300000;
   // Private functions
 
   /**
+   * Name of a user that is not logged in.  Such users choose their
+   * own name, so we indicate it is not verified.
+   */
+  function anonymousName(name) {
+    return name + " (not logged in)";
+  }
+
+  /**
    * Add an entry for a user to the notification area
    */
   function li_user(id, options) {
@@ -703,6 +713,8 @@ var MAX_RECONNECT_DELAY = 300000;
       name = "Me";
     if ( !name )
       name = id;
+    else if ( options.anonymous && options.role != "self" )
+      name = anonymousName(name);
 
     var li = $.el.li({class:"dropdown user", id:id, title:name},
 		   a=$.el.a({ class:"dropdown-toggle avatar",
