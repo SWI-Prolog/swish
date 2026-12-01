@@ -107,7 +107,9 @@ add_charset(_, Enc, Enc).
 
 %!	download(+Request)
 %
-%	Handle a download request.
+%	Handle a download request.  The content is always served as an
+%	attachment, such that the content type cannot be used to make
+%	the browser render (HTML) content on the SWISH origin.
 
 download(Request) :-
 	http_parameters(Request,
@@ -117,7 +119,10 @@ download(Request) :-
 	download_file(UUID, File),
 	http_reply_file(File,
 			[ mime_type(Type),
-			  unsafe(true)
+			  unsafe(true),
+			  headers([ content_disposition(attachment),
+				    x_content_type_options(nosniff)
+				  ])
 			],
 			Request).
 
