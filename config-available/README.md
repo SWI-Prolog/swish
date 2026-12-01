@@ -57,6 +57,10 @@ support such as managing users and get notifications.
     HTTP host and port at which it is accessible.  This is notably
     the case if proxies or tunnels are involved.
 
+  - `trusted_proxy.pl` is needed if SWISH runs behind a reverse
+    proxy or load balancer that connects from a public IP address.
+    Without it, all requests appear to come from the proxy.
+
 ## R integration
 
   - The `r_serve.pl` config file provides R integration.  See
