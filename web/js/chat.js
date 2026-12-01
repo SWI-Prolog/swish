@@ -787,7 +787,8 @@ var MAX_RECONNECT_DELAY = 300000;
     var img;
 
     if ( options.avatar ) {
-      var m = /(.*\.svg)#(\d+)$/.exec(options.avatar);
+      /* Only fetch our own avatar.svg: the reply is inserted as HTML */
+      var m = /^((?:\/[^\/?#]+)*\/icons\/avatar\.svg)#(\d+)$/.exec(options.avatar);
 
       if ( m && m[2] ) {
 	var id  = parseInt(m[2], 10);

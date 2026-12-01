@@ -137,10 +137,11 @@ start_chat(Request, Options) :-
     ),
     check_flooding(Session),
     http_parameters(Request,
-                    [ avatar(Avatar, [optional(true)]),
+                    [ avatar(Avatar0, [optional(true)]),
                       nickname(NickName, [optional(true)]),
                       reconnect(Token, [optional(true)])
                     ]),
+    client_avatar(Avatar0, Avatar),
     extend_options([ avatar(Avatar),
                      nick_name(NickName),
                      reconnect(Token),
@@ -1229,6 +1230,39 @@ visitor_property(_, Options, anonymous_avatar, Avatar) :-
     option(avatar(Avatar), Options).
 
 
+%!  client_avatar(?Avatar0, -Avatar) is det.
+%
+%   Validate the avatar provided by the  client.   Avatar  is  unified
+%   with Avatar0 if this is one of the  avatars we hand out to anonymous
+%   users (see noble_avatar_url/2) and left unbound otherwise. Other
+%   users receive this URL and the client  may fetch it and insert the
+%   result into the page.
+
+client_avatar(Avatar0, Avatar) :-
+    atom(Avatar0),
+    valid_client_avatar(Avatar0),
+    !,
+    Avatar = Avatar0.
+client_avatar(_, _).
+
+valid_client_avatar(Avatar) :-
+    http_absolute_location(swish('avatar/'), Dir0, []),
+    ensure_slash(Dir0, Dir),
+    atom_concat(Dir, File, Avatar),
+    noble_avatar_file_name(File).
+valid_client_avatar(Avatar) :-
+    http_absolute_location(icons('avatar.svg'), SVG, []),
+    atomic_list_concat([SVG, Num], '#', Avatar),
+    atom_number(Num, N),
+    integer(N),
+    N >= 0.
+
+ensure_slash(Dir0, Dir) :-
+    (   sub_atom(Dir0, _, _, 0, /)
+    ->  Dir = Dir0
+    ;   atom_concat(Dir0, /, Dir)
+    ).
+
 avatar_property(Avatar, _Source, avatar,        Avatar).
 avatar_property(_Avatar, Source, avatar_source, Source).
 
@@ -1253,14 +1287,31 @@ avatar_property(_Avatar, Source, avatar_source, Source).
 reply_avatar(Request) :-
     cors_enable,
     option(path_info(Local), Request),
-    (   absolute_file_name(noble_avatar(Local), Path,
-                           [ access(read),
-                             file_errors(fail)
-                           ])
-    ->  true
-    ;   create_avatar(Local, Path)
-    ),
-    http_reply_file(Path, [unsafe(true)], Request).
+    (   noble_avatar_file_name(Local),
+        (   absolute_file_name(noble_avatar(Local), Path,
+                               [ access(read),
+                                 file_errors(fail)
+                               ])
+        ->  true
+        ;   catch(create_avatar(Local, Path), _, fail)
+        )
+    ->  http_reply_file(Path, [unsafe(true)], Request)
+    ;   http_404([], Request)
+    ).
+
+%!  noble_avatar_file_name(+Name) is semidet.
+%
+%   True when Name is a valid generated   avatar file name. These names
+%   consist  of  lowercase  letters  that  encode  the  components  (see
+%   create_avatar/2), followed by ``.png``. This test is required as the
+%   name is used to access the file system.
+
+noble_avatar_file_name(Name) :-
+    atom(Name),
+    file_name_extension(Base, png, Name),
+    atom_codes(Base, Codes),
+    Codes \== [],
+    forall(member(C, Codes), between(0'a, 0'z, C)).
 
 
 noble_avatar_url(HREF, Options) :-
@@ -1572,7 +1623,8 @@ json_message(Dict, WSID) :-
 json_message(Dict, WSID) :-
     _{type: "chat-message", docid:DocID} :< Dict,
     !,
-    chat_add_user_id(WSID, Dict, Message),
+    client_chat_message(Dict, Dict1),
+    chat_add_user_id(WSID, Dict1, Message),
     (   forbidden(Message, DocID, Why)
     ->  hub_send(WSID, json(json{type:forbidden,
                                  action:chat_post,
@@ -1583,6 +1635,24 @@ json_message(Dict, WSID) :-
     ).
 json_message(Dict, _WSID) :-
     debug(chat(ignored), 'Ignoring JSON message ~p', [Dict]).
+
+%!  client_chat_message(+Dict0, -Dict) is det.
+%
+%   Only keep the fields of a chat message that a client may provide.
+%   Notably, `html` is only allowed  in   messages  generated  by the
+%   server (see chat_about/2) as the client renders it verbatim.
+
+client_chat_message(Dict0, Dict) :-
+    dict_pairs(Dict0, Tag, Pairs0),
+    include(client_chat_field, Pairs0, Pairs),
+    dict_pairs(Dict, Tag, Pairs).
+
+client_chat_field(type-_).
+client_chat_field(docid-_).
+client_chat_field(text-Text)       :- string(Text).
+client_chat_field(uuid-UUID)       :- string(UUID).
+client_chat_field(class-Class)     :- string(Class).
+client_chat_field(payload-Payload) :- is_list(Payload).
 
 dict_file_name(Dict, File) :-
     atom_string(File, Dict.get(file)).
