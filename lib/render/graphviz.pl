@@ -51,6 +51,7 @@
 :- use_module(library(apply)).
 :- use_module(library(dcg/basics)).
 :- use_module('../render').
+:- use_module('../safe_url').
 
 :- register_renderer(graphviz, "Render data using graphviz").
 
@@ -234,11 +235,12 @@ svg(SVG0, _Options) -->
 fix_svg(InS, OutS) :-
 	setup_call_cleanup(
 	    open_string(InS, In),
-	    load_xml(In, M,
+	    load_xml(In, M0,
 		     [ max_errors(-1),
 		       syntax_errors(quiet)
 		     ]),
 	    close(In)),
+	safe_svg_dom(M0, M),
 	with_output_to(
 	    string(OutS),
 	    xml_write(current_output, M,
@@ -310,7 +312,8 @@ swish_send_graphviz(Request) :-
 	->  true
 	;   print_message(error, format('~w', [Error]))
 	),
-	rewrite_svg_dom(SVGDom0, SVGDom),
+	safe_svg_dom(SVGDom0, SVGDom1),
+	rewrite_svg_dom(SVGDom1, SVGDom),
 	format('Content-type: ~w~n~n', ['image/svg+xml; charset=UTF-8']),
 	xml_write(current_output, SVGDom,
 		  [ layout(false)
@@ -338,6 +341,41 @@ rewrite_svg_dom([element(svg, Attrs, Content)],
 			 ])]) :-
 	http_absolute_location(js('SVGPan.js'), SVGPan, []).
 rewrite_svg_dom(DOM, DOM).
+
+%%	safe_svg_dom(+DOM0, -DOM) is det.
+%
+%	Remove scripting from the SVG produced by Graphviz from user data:
+%	links with unsafe URL schemes (e.g., URL="javascript:..."), event
+%	handler attributes and `script` and `foreignObject` elements.
+
+safe_svg_dom(List0, List) :-
+	is_list(List0), !,
+	exclude(unsafe_svg_element, List0, List1),
+	maplist(safe_svg_dom, List1, List).
+safe_svg_dom(element(Name, Attrs0, Content0), element(Name, Attrs, Content)) :- !,
+	exclude(unsafe_svg_attr, Attrs0, Attrs),
+	safe_svg_dom(Content0, Content).
+safe_svg_dom(DOM, DOM).
+
+unsafe_svg_element(element(Name, _, _)) :-
+	(   Name == script
+	;   Name == foreignObject
+	;   Name = _NS:Local, memberchk(Local, [script, foreignObject])
+	), !.
+
+unsafe_svg_attr(Name=Value) :-
+	(   Name = _NS:Local
+	->  true
+	;   Local = Name
+	),
+	atom(Local),
+	(   sub_atom_icasechk(Local, 0, on)
+	->  true
+	;   (   sub_atom(Local, _, _, 0, href)
+	    ;   memberchk(Local, [src, action, formaction, data])
+	    ),
+	    unsafe_url(Value)
+	).
 
 send_to_dot(Data, Out) :-
 	call_cleanup(format(Out, '~s', [Data]),

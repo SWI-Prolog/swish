@@ -51,6 +51,7 @@
 :- use_module(library(filesex)).
 
 :- use_module(storage).
+:- use_module(safe_url).
 :- use_module(config).
 
 :- html_meta
@@ -168,30 +169,6 @@ url_attribute(action).
 url_attribute(formaction).
 url_attribute(data).
 url_attribute(poster).
-
-%%	unsafe_url(+URL) is semidet.
-%
-%	True if URL has a scheme other than `http`, `https`, `mailto`
-%	or `ftp`.  Browsers ignore leading white space and control
-%	characters as well as tabs and newlines inside the scheme, so we
-%	remove these before checking.
-
-unsafe_url(URL) :-
-	atomic(URL),
-	atom_codes(URL, Codes0),
-	exclude(ignored_url_char, Codes0, Codes),
-	atom_codes(Clean, Codes),
-	sub_atom(Clean, B, _, _, :),
-	sub_atom(Clean, 0, B, _, Scheme0),
-	\+ ( sub_atom(Scheme0, _, _, _, Sep),
-	      memberchk(Sep, [/, ?, #])
-	    ),
-	!,
-	downcase_atom(Scheme0, Scheme),
-	\+ memberchk(Scheme, [http, https, mailto, ftp]).
-
-ignored_url_char(C) :-
-	C =< 0' .
 
 
 		 /*******************************
