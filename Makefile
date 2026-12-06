@@ -72,10 +72,24 @@ ATTACH_PACKDIR=-g 'attach_packs(pack,[duplicate(replace),search(first)])'
 
 packs: $(PACKFILES)
 
+# Packs in BUILD_PACKS have foreign code and are (re)built after
+# updating the submodule or if they have not yet been built.  The latter
+# is needed after `git clone --recurse-submodules`.  pack_rebuild/1
+# creates status.db.  Other packs are used from source.
+BUILD_PACKS=rserve_client
+
 $(PACKFILES)::
-	@echo "Checking $(shell dirname $@) ..."
-	@if [ ! "`git submodule status $(shell dirname $@) | head -c 1`" = " " ]; then \
-	  echo "  Updating $(shell dirname $@) ..." ; \
-	  git submodule update --init $(shell dirname $@) ; \
-	  $(SWIPL) $(ATTACH_PACKDIR) -g 'pack_rebuild($(shell basename $$(dirname $@)))' -t halt ;\
+	@dir=$$(dirname $@) ; pack=$$(basename $$dir) ; build=no ; \
+	echo "Checking $$dir ..." ; \
+	if [ ! "`git submodule status $$dir | head -c 1`" = " " ]; then \
+	  echo "  Updating $$dir ..." ; \
+	  git submodule update --init $$dir ; \
+	  build=yes ; \
+	elif [ ! -f $$dir/status.db ]; then \
+	  build=yes ; \
+	fi ; \
+	case " $(BUILD_PACKS) " in *" $$pack "*) ;; *) build=no ;; esac ; \
+	if [ $$build = yes ]; then \
+	  echo "  Building $$dir ..." ; \
+	  $(SWIPL) $(ATTACH_PACKDIR) -g "pack_rebuild($$pack)" -t halt ; \
 	fi
