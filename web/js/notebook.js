@@ -1059,6 +1059,48 @@ CodeMirror.modes.eval = CodeMirror.modes.prolog;
       $.error('Method ' + method + ' does not exist on jQuery.' + pluginName);
     }
   };
+
+		 /*******************************
+		 *	       ONLOAD		*
+		 *******************************/
+
+/**
+ * Users with unrestricted (non-sandboxed) access run scripts and
+ * queries in a notebook with their permissions.  Before running the
+ * scripts in HTML cells and the queries marked "run on page load" we
+ * ask such users for permission.
+ *
+ * @param {jQuery} nb is the notebook
+ * @return {Boolean} `true` if the onload actions may be executed
+ */
+  function confirmOnload(nb) {
+    var option = (window.swish && window.swish.option)||{};
+
+    if ( !option.unsandboxed )
+      return true;
+
+    var scripts = nb.find(".nb-cell.html script").length > 0;
+    var queries = nb.find(".nb-cell.query").filter(function() {
+      return $(this).data('run') == "onload";
+    }).length > 0;
+    var what;
+
+    if ( scripts && queries )
+      what = "JavaScript and queries that run when it is opened";
+    else if ( scripts )
+      what = "JavaScript";
+    else if ( queries )
+      what = "queries that run when it is opened";
+    else
+      return true;
+
+    return window.confirm(
+      "You are logged in with unrestricted (non-sandboxed) access.\n\n" +
+      "This notebook contains " + what + ".  These run with your " +
+      "permissions.  Only run them if you trust the author of this " +
+      "notebook.\n\n" +
+      "Run them?");
+  }
 }(jQuery));
 
 		 /*******************************
@@ -1838,48 +1880,6 @@ CodeMirror.modes.eval = CodeMirror.modes.prolog;
     this.append(runner);
     $(runner).prologRunner(query);
   };
-
-		 /*******************************
-		 *	       ONLOAD		*
-		 *******************************/
-
-/**
- * Users with unrestricted (non-sandboxed) access run scripts and
- * queries in a notebook with their permissions.  Before running the
- * scripts in HTML cells and the queries marked "run on page load" we
- * ask such users for permission.
- *
- * @param {jQuery} nb is the notebook
- * @return {Boolean} `true` if the onload actions may be executed
- */
-  function confirmOnload(nb) {
-    var option = (window.swish && window.swish.option)||{};
-
-    if ( !option.unsandboxed )
-      return true;
-
-    var scripts = nb.find(".nb-cell.html script").length > 0;
-    var queries = nb.find(".nb-cell.query").filter(function() {
-      return $(this).data('run') == "onload";
-    }).length > 0;
-    var what;
-
-    if ( scripts && queries )
-      what = "JavaScript and queries that run when it is opened";
-    else if ( scripts )
-      what = "JavaScript";
-    else if ( queries )
-      what = "queries that run when it is opened";
-    else
-      return true;
-
-    return window.confirm(
-      "You are logged in with unrestricted (non-sandboxed) access.\n\n" +
-      "This notebook contains " + what + ".  These run with your " +
-      "permissions.  Only run them if you trust the author of this " +
-      "notebook.\n\n" +
-      "Run them?");
-  }
 
 /* These methods are executed after all cells have been initialised */
 
