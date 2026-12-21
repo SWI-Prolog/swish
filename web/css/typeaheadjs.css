@@ -115,3 +115,11 @@ span.tt-path-file {
 div.tt-match.source {
   overflow: hidden;
 }
+
+/* typeahead.js copies the computed background colour of the input
+   to the inline style of the .tt-hint input behind it and makes the
+   input transparent.  Make the hint follow the light/dark theme. */
+
+span.twitter-typeahead .tt-hint {
+  background-color: var(--sw-bg) !important;
+}
