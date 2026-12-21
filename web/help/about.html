@@ -14,20 +14,20 @@
   }
   div.acknowledgement { width: 90%;
 			margin-top: 5px; margin-left: auto; margin-right: auto;
-			border-top: 1px solid #bbb;
+			border-top: 1px solid light-dark(#bbb, #454545);
 			padding-top: 5px;
 			text-align: center;
 		      }
   p.sponsor-request {
-      background: yellow;
+      background: var(--sw-highlight-bg, yellow);
   }
   div.sponsors { text-align: center;
 		 width: 70%;
 		 margin: auto;
-		 color: #888;
+		 color: var(--sw-muted, #888);
 	       }
   div.authors { margin-bottom: 3ex; }
-  span.author { color: black; font-style: italic; }
+  span.author { color: var(--sw-text-strong, black); font-style: italic; }
   div.acknowledgement img { margin: 0px 5px; }
   img.sponsor-logo.top { vertical-align: top;}
   img.commit { width: 30% }

@@ -8,11 +8,11 @@
 }
 
 @-webkit-keyframes flash {
-    from { background-color: #ffa; }
-    to   { background-color: #fff; }
+    from { background-color: var(--sw-flash-bg); }
+    to   { background-color: var(--sw-bg); }
 }
 
 @keyframes flash {
-    from { background-color: #ffa; }
-    to   { background-color: #fff; }
+    from { background-color: var(--sw-flash-bg); }
+    to   { background-color: var(--sw-bg); }
 }

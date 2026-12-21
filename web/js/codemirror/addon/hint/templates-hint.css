@@ -1,5 +1,5 @@
 .CodeMirror-templates-variable {
-  outline: solid #4664A5 1px;
+  outline: solid light-dark(#4664A5, #79b8ff) 1px;
 }
       
 .CodeMirror-templates-variable-start {
@@ -9,7 +9,7 @@
 }
 
 .CodeMirror-templates-variable-selected {
-  background-color: #B4D7FF;
+  background-color: light-dark(#B4D7FF, #264f78);
 }
 
 .CodeMirror-hint-template {

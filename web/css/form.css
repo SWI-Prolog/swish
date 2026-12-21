@@ -9,7 +9,7 @@ div.btn-transparent button.dropdown-toggle {
   border: 0 none;
   cursor: pointer;
   padding: 0;
-  color: #000;
+  color: var(--sw-text-strong);
   float: right;
   font-size: 16px;
   font-weight: bold;

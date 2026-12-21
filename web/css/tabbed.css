@@ -113,7 +113,7 @@ label.tabbed-right {
 .tabbed-profile > label {
   font-style: italic;
   font-weight: normal;
-  color: #888;
+  color: var(--sw-muted);
 }
 
 .tab-icon {

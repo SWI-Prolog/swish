@@ -8,7 +8,7 @@
 
 <style>
 table.runner-states {
-  border: 1px solid #ccc;
+  border: 1px solid var(--sw-border, #ccc);
   width: 90%;
   margin: auto;
 }
@@ -20,11 +20,11 @@ table.runner-states th {
   vertical-align:top;
 }
 table.runner-states tr:nth-child(even) {
-  background-color: #eee;
+  background-color: var(--sw-bg-alt, #eee);
 }
 table.runner-states tr.group th {
   color: #fff;
-  background-color: #aaa;
+  background-color: light-dark(#aaa, #555);
   text-align: center;
 }
 </style>

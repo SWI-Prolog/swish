@@ -23,7 +23,7 @@ ul.dropdown-menu li.checkbox span  { margin-left: 20px; }
     margin-top: -1px;
 	border-top-left-radius:0;
 	border-bottom-left-radius:0;
-	border-left-color:#fff;
+	border-left-color:var(--sw-surface);
 	box-shadow:none;
 }
 .right-caret:after,.left-caret:after
@@ -61,11 +61,11 @@ a.accelerated
 }
 
 a.accelerated span.accell-spacer
-{ color: #fff;
+{ color: var(--sw-surface);
 }
 
 a.accelerated span.accell-text
-{ color: #888;
+{ color: var(--sw-muted);
   position: absolute;
   right: 10px;
 }

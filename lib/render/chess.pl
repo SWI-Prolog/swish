@@ -96,19 +96,23 @@ nrow(I, N, At) -->
 
 %%	chess_style//
 %
+%	The colours are light-dark(Light, Dark) pairs, such that the
+%	board follows the light/dark theme of SWISH.
+%
 %	@see http://designindevelopment.com/css/css3-chess-board/
 
 chess_style -->
 	html({|html||
 <style>
 .chess-board {
-  border:2px solid #333; width:200px; height:200px;
+  border:2px solid light-dark(#333, #8a8a8a); width:200px; height:200px;
 }
 .chess-board td {
   background:#fff;
   background:-moz-linear-gradient(top, #fff, #eee);
   background:-webkit-gradient(linear,0 0, 0 100%, from(#fff), to(#eee));
-  box-shadow:inset 0 0 0 1px #fff;
+  background:linear-gradient(light-dark(#fff, #6b6b6b), light-dark(#eee, #5a5a5a));
+  box-shadow:inset 0 0 0 1px light-dark(#fff, #7a7a7a);
   -moz-box-shadow:inset 0 0 0 1px #fff;
   -webkit-box-shadow:inset 0 0 0 1px #fff;
   text-align:center;
@@ -119,6 +123,7 @@ chess_style -->
   background:#ccc;
   background:-moz-linear-gradient(top, #ccc, #eee);
   background:-webkit-gradient(linear,0 0, 0 100%, from(#ccc), to(#eee));
+  background:linear-gradient(light-dark(#ccc, #2b2b2b), light-dark(#eee, #3c3c3c));
   box-shadow:inset 0 0 10px rgba(0,0,0,.4);
   -moz-box-shadow:inset 0 0 10px rgba(0,0,0,.4);
   -webkit-box-shadow:inset 0 0 10px rgba(0,0,0,.4);

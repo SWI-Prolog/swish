@@ -1,3 +1,4 @@
+@import url("theme.css");
 @import url("navbar.css");
 @import url("pane.css");
 @import url("tabbed.css");
@@ -24,6 +25,7 @@
 @import url("flash.css");
 @import url("sourcelist.css");
 @import url("version.css");
+@import url("vendor-colours.css");
 
 /* Logos */
 
@@ -44,7 +46,7 @@ a.pengine-logo {
 
 .splitter_panel .vsplitter, .splitter_panel .hsplitter {
     z-index: 100;
-    border: 2px outset #ccc;
+    border: 2px outset var(--sw-border);
 }
 
 .splitter_panel .vsplitter { width: 3px; }

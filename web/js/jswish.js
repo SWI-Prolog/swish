@@ -812,8 +812,8 @@ preferences.setInform("preserve-state", ".unloadable");
    */
   function swishLogo() {
     $(".swish-logo")
-      .append($.el.b($.el.span({style:"color:darkblue"}, "SWI"),
-		     $.el.span({style:"color:maroon"}, "SH")))
+      .append($.el.b($.el.span({style:"color:light-dark(darkblue, #79b8ff)"}, "SWI"),
+		     $.el.span({style:"color:light-dark(maroon, #f28b82)"}, "SH")))
       .css("margin-left", "30px")
       .css("font-size", "24px")
       .addClass("navbar-brand");

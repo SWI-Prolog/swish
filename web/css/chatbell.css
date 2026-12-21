@@ -22,11 +22,11 @@ span.chat-bell-count
 }
 
 .chat-bell .glyphicon {
-  color: #888;
+  color: var(--sw-muted);
 }
 
 .chat-bell.chat-alert .glyphicon {
-  color: #f00;
+  color: var(--sw-error);
 }
 
 span.chat-bell-count {

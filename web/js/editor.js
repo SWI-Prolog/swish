@@ -1657,6 +1657,76 @@ CodeMirror.keyMap.emacs.Enter = "newlineAndIndent";
 		 *******************************/
 
 /**
+ * Turn a colour of a style provided by the server into a
+ * `light-dark(Light, Dark)` pair, such that it follows the light/dark
+ * theme (see css/theme.css).  The server styles are designed for a
+ * white background.  The dark variant keeps hue and saturation, and
+ * mirrors the lightness: dark text becomes light and light
+ * backgrounds become dark.
+ *
+ * @param {String} attr is the CSS property
+ * @param {String} value is the CSS value for `attr`
+ * @return {String} the value to use
+ */
+
+var colourContext;
+
+function themeColour(attr, value)
+{ var fg;
+
+  if ( attr == "color" )
+    fg = true;
+  else if ( attr == "background" || attr == "background-color" )
+    fg = false;
+  else
+    return value;
+
+  if ( !colourContext ) {
+    try {
+      colourContext = document.createElement("canvas").getContext("2d");
+    } catch(e) {
+      return value;
+    }
+  }
+
+  colourContext.fillStyle = "#010203";	/* fillStyle ignores invalid colours */
+  colourContext.fillStyle = value;
+  var hex = colourContext.fillStyle;
+  var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/.exec(hex);
+
+  if ( !m || (hex == "#010203" && value.toLowerCase() != "#010203") )
+    return value;
+
+  var r = parseInt(m[1], 16)/255,
+      g = parseInt(m[2], 16)/255,
+      b = parseInt(m[3], 16)/255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b);
+  var l = (max+min)/2, h = 0, s = 0;
+
+  if ( max != min ) {
+    var d = max-min;
+    s = l > 0.5 ? d/(2-max-min) : d/(max+min);
+    switch(max) {
+      case r: h = (g-b)/d + (g < b ? 6 : 0); break;
+      case g: h = (b-r)/d + 2; break;
+      default: h = (r-g)/d + 4;
+    }
+    h *= 60;
+  }
+
+  var dl = fg ? Math.min(0.85, Math.max(0.7, 1-l))
+	      : Math.min(0.3, Math.max(0.15, 1-l));
+  if ( fg ? l >= dl : l <= dl )		/* already fits a dark background */
+    return value;
+
+  var dark = "hsl(" + Math.round(h) + " " +
+	     Math.round(s*100) + "% " +
+	     Math.round(dl*100) + "%)";
+
+  return "light-dark(" + value + ", " + dark + ")";
+}
+
+/**
  * Include styles provided through the configuration object.
  *
  * @param {Object} style is an object mapping style names into style
@@ -1684,7 +1754,7 @@ function loadStyleExtensions(style, prefix)
 
       for(var a in attrs) {
 	if ( attrs.hasOwnProperty(a) ) {
-	  parts.push(a, ":", attrs[a], ";");
+	  parts.push(a, ":", themeColour(a, attrs[a]), ";");
 	}
       }
 

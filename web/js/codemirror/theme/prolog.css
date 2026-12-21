@@ -1,92 +1,92 @@
-.cm-s-prolog span.cm-number	       {color: #000;}
-.cm-s-prolog span.cm-neg-number	       {color: #000;}
-.cm-s-prolog span.cm-rational	       {color: #48b;}
-.cm-s-prolog span.cm-atom	       {color: #730;}
-.cm-s-prolog span.cm-uatom	       {color: #730;}
-.cm-s-prolog span.cm-qatom	       {color: #008; white-space: pre;}
-.cm-s-prolog span.cm-string	       {color: #008; font-style: italic;}
-.cm-s-prolog span.cm-string_terminal   {color: #008; font-style: italic;}
-.cm-s-prolog span.cm-bqstring	       {color: #040; font-style: italic;}
-.cm-s-prolog span.cm-codes	       {color: #040; font-style: italic;}
-.cm-s-prolog span.cm-chars	       {color: #040; font-style: italic;}
-.cm-s-prolog span.cm-functor	       {color: #000; font-style: italic;}
-.cm-s-prolog span.cm-tag	       {color: #000; font-weight: bold;}
-.cm-s-prolog span.cm-key	       {color: #000; font-weight: bold;}
-.cm-s-prolog span.cm-ext_quant	       {color: #000; font-weight: bold;}
-.cm-s-prolog span.cm-qq_content        {color: #900;}
+.cm-s-prolog span.cm-number	       {color: light-dark(#000, #e8e6e3);}
+.cm-s-prolog span.cm-neg-number	       {color: light-dark(#000, #e8e6e3);}
+.cm-s-prolog span.cm-rational	       {color: light-dark(#48b, #b0c4de);}
+.cm-s-prolog span.cm-atom	       {color: light-dark(#730, #d7ba7d);}
+.cm-s-prolog span.cm-uatom	       {color: light-dark(#730, #d7ba7d);}
+.cm-s-prolog span.cm-qatom	       {color: light-dark(#008, #98fb98); white-space: pre;}
+.cm-s-prolog span.cm-string	       {color: light-dark(#008, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-string_terminal   {color: light-dark(#008, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-bqstring	       {color: light-dark(#040, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-codes	       {color: light-dark(#040, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-chars	       {color: light-dark(#040, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-functor	       {color: light-dark(#000, #e8e6e3); font-style: italic;}
+.cm-s-prolog span.cm-tag	       {color: light-dark(#000, #e8e6e3); font-weight: bold;}
+.cm-s-prolog span.cm-key	       {color: light-dark(#000, #e8e6e3); font-weight: bold;}
+.cm-s-prolog span.cm-ext_quant	       {color: light-dark(#000, #e8e6e3); font-weight: bold;}
+.cm-s-prolog span.cm-qq_content        {color: light-dark(#900, #ee6a50);}
 .cm-s-prolog span.cm-qq_open,
 .cm-s-prolog span.cm-qq_sep,
-.cm-s-prolog span.cm-qq_close          {color: blue; font-weight: bold;}
+.cm-s-prolog span.cm-qq_close          {color: light-dark(blue, #00ffff); font-weight: bold;}
 .cm-s-prolog span.cm-qq_type           {font-weight: bold;}
-.cm-s-prolog span.cm-comment	       {color: #060; font-style: italic; line-height: 1em;}
-.cm-s-prolog span.cm-comment_string    {color: #060; font-style: italic; line-height: 1em;}
-.cm-s-prolog span.cm-var	       {color: #800;} /* Normal variable */
-.cm-s-prolog span.cm-var-2	       {color: #888;} /* _Var */
-.cm-s-prolog span.cm-anon	       {color: #800;} /* _ */
-.cm-s-prolog span.cm-singleton	       {color: #800; font-weight: bold;} /* Singleton */
+.cm-s-prolog span.cm-comment	       {color: light-dark(#060, #00ff00); font-style: italic; line-height: 1em;}
+.cm-s-prolog span.cm-comment_string    {color: light-dark(#060, #00ff00); font-style: italic; line-height: 1em;}
+.cm-s-prolog span.cm-var	       {color: light-dark(#800, #ff4500);} /* Normal variable */
+.cm-s-prolog span.cm-var-2	       {color: light-dark(#888, #8a8a8a);} /* _Var */
+.cm-s-prolog span.cm-anon	       {color: light-dark(#800, #ff4500);} /* _ */
+.cm-s-prolog span.cm-singleton	       {color: light-dark(#800, #ff4500); font-weight: bold;} /* Singleton */
 .cm-s-prolog span.cm-identifier	       {font-weight: bold;}
 .cm-s-prolog span.cm-keyword	       {font-weight: bold;}
 .cm-s-prolog span.cm-decl_option       {font-weight: bold;}
-.cm-s-prolog span.cm-module	       {color: #549;}
+.cm-s-prolog span.cm-module	       {color: light-dark(#549, #8470ff);}
 .cm-s-prolog span.cm-constraint        {color: #008b8b;} /*dark-cyan*/
-.cm-s-prolog span.cm-head_exported     {color: blue; font-weight: bold;}
+.cm-s-prolog span.cm-head_exported     {color: light-dark(blue, #00ffff); font-weight: bold;}
 .cm-s-prolog span.cm-head_unreferenced {color: red; font-weight: bold;}
-.cm-s-prolog span.cm-head_built_in     {background: orange; font-weight: bold;}
-.cm-s-prolog span.cm-head_iso          {background: orange; font-weight: bold;}
-.cm-s-prolog span.cm-head_hook         {color: blue; text-decoration: underline;}
-.cm-s-prolog span.cm-head_extern       {color: blue; font-weight: bold;}
+.cm-s-prolog span.cm-head_built_in     {background: orange; color: light-dark(currentColor, #000); font-weight: bold;}
+.cm-s-prolog span.cm-head_iso          {background: orange; color: light-dark(currentColor, #000); font-weight: bold;}
+.cm-s-prolog span.cm-head_hook         {color: light-dark(blue, #00ffff); text-decoration: underline;}
+.cm-s-prolog span.cm-head_extern       {color: light-dark(blue, #00ffff); font-weight: bold;}
 .cm-s-prolog span.cm-head_public       {color: #016300; font-weight: bold;}
 .cm-s-prolog span.cm-head_constraint   {color: #008b8b; font-weight: bold;}
 .cm-s-prolog span.cm-head	       {font-weight: bold;}
-.cm-s-prolog span.cm-goal_built_in     {color: blue;}
-.cm-s-prolog span.cm-goal_imported     {color: blue;}
-.cm-s-prolog span.cm-goal_autoload     {color: #008;}
-.cm-s-prolog span.cm-goal_undefined    {color: red;}
+.cm-s-prolog span.cm-goal_built_in     {color: light-dark(blue, #00ffff);}
+.cm-s-prolog span.cm-goal_imported     {color: light-dark(blue, #00ffff);}
+.cm-s-prolog span.cm-goal_autoload     {color: light-dark(#008, #008b8b);}
+.cm-s-prolog span.cm-goal_undefined    {color: light-dark(red, #ffa500);}
 .cm-s-prolog span.cm-goal_dynamic      {color: #f0f;} /*magenta*/
 .cm-s-prolog span.cm-goal_thread_local {color: #f0f; text-decoration: underline;}
 .cm-s-prolog span.cm-goal_constraint   {color: #008b8b;} /*dark-cyan*/
 .cm-s-prolog span.cm-goal_recursion    {text-decoration: underline;}
-.cm-s-prolog span.cm-meta	       {color: blue;}
-.cm-s-prolog span.cm-op_type	       {color: blue;}
-.cm-s-prolog span.cm-file_no_depends   {color: blue; text-decoration: underline; background: #fcd}
-.cm-s-prolog span.cm-file	       {color: blue; text-decoration: underline;}
+.cm-s-prolog span.cm-meta	       {color: light-dark(blue, #8b0000);}
+.cm-s-prolog span.cm-op_type	       {color: light-dark(blue, #00ffff);}
+.cm-s-prolog span.cm-file_no_depends   {color: light-dark(blue, #00ffff); text-decoration: underline; background: light-dark(#fcd, #9400d3)}
+.cm-s-prolog span.cm-file	       {color: light-dark(blue, #00ffff); text-decoration: underline;}
 .cm-s-prolog span.cm-nofile	       {color: red;}
-.cm-s-prolog span.cm-function	       {color: blue;}
-.cm-s-prolog span.cm-no_function       {color: red;}
-.cm-s-prolog span.cm-option_name       {color: #3434ba;}
-.cm-s-prolog span.cm-no_option_name    {color: red;}
-.cm-s-prolog span.cm-flag_name         {color: blue;}
+.cm-s-prolog span.cm-function	       {color: light-dark(blue, #00ffff);}
+.cm-s-prolog span.cm-no_function       {color: light-dark(red, #ffa500);}
+.cm-s-prolog span.cm-option_name       {color: light-dark(#3434ba, #1e90ff);}
+.cm-s-prolog span.cm-no_option_name    {color: light-dark(red, #ffa500);}
+.cm-s-prolog span.cm-flag_name         {color: light-dark(blue, #00ffff);}
 .cm-s-prolog span.cm-no_flag_name      {color: red;}
 .cm-s-prolog span.cm-error             {border-bottom: 2px dotted #f00; }
 .cm-s-prolog span.cm-instantiation_error {border-bottom: 2px dotted #f00; }
 /* Only on FF :(
 .cm-s-prolog span.cm-instantiation_error {text-decoration: underline wavy red; }
 */
-.cm-s-prolog span.cm-link	       {color: #730;}
-.cm-s-prolog span.cm-expanded	       {color: blue; text-decoration: underline;}
+.cm-s-prolog span.cm-link	       {color: light-dark(#730, #d7ba7d);}
+.cm-s-prolog span.cm-expanded	       {color: light-dark(blue, #00ffff); text-decoration: underline;}
 .cm-s-prolog span.cm-undefined_import  {color: red;}
-.cm-s-prolog span.cm-unused_import     {color: blue; background: pink; }
+.cm-s-prolog span.cm-unused_import     {color: light-dark(blue, #00ffff); background: light-dark(pink, #800000); }
 /* xpce */
 .cm-s-prolog span.cm-xpce_method         {font-weight: bold;}
-.cm-s-prolog span.cm-xpce_class_built_in {color: blue;}
-.cm-s-prolog span.cm-xpce_class_lib      {color: blue; font-style: italic;}
-.cm-s-prolog span.cm-xpce_class_user     {color: #000; font-style: italic;}
-.cm-s-prolog span.cm-xpce_class_undef    {color: #000; font-style: italic;}
+.cm-s-prolog span.cm-xpce_class_built_in {color: light-dark(blue, #00ffff);}
+.cm-s-prolog span.cm-xpce_class_lib      {color: light-dark(blue, #98fb98); font-style: italic;}
+.cm-s-prolog span.cm-xpce_class_user     {color: light-dark(#000, #e8e6e3); font-style: italic;}
+.cm-s-prolog span.cm-xpce_class_undef    {color: light-dark(#000, #e8e6e3); font-style: italic;}
 /* debug synchronization */
 .cm-s-prolog span.cm-outofsync         {border: 1px dotted red;}
 
 /* library(http/html_write) */
-.cm-s-prolog span.cm-html		       {color: #909; font-weight: bold;}
-.cm-s-prolog span.cm-entity		       {color: #909;}
-.cm-s-prolog span.cm-html_attribute	       {color: #909;}
-.cm-s-prolog span.cm-sgml_attr_function	       {color: blue;}
+.cm-s-prolog span.cm-html		       {color: light-dark(#909, #ee82ee); font-weight: bold;}
+.cm-s-prolog span.cm-entity		       {color: light-dark(#909, #ee82ee);}
+.cm-s-prolog span.cm-html_attribute	       {color: light-dark(#909, #ee82ee);}
+.cm-s-prolog span.cm-sgml_attr_function	       {color: light-dark(blue, #00ffff);}
 .cm-s-prolog span.cm-http_location_for_id      {font-weight: bold;}
 .cm-s-prolog span.cm-http_no_location_for_id   {color: red; font-weight: bold;}
-.cm-s-prolog span.cm-format_string             {color: #909; font-style: italic;}
+.cm-s-prolog span.cm-format_string             {color: light-dark(#909, #ee82ee); font-style: italic;}
 
 /* tabling */
 .cm-s-prolog span.cm-table_mode        {font-weight: bold;}
 .cm-s-prolog span.cm-table_option      {font-weight: bold;}
 
 /* Other elements */
-.cm-jumped {background: yellow;}
+.cm-jumped {background: light-dark(yellow, #806000);}

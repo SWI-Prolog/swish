@@ -1,0 +1,288 @@
+/*  Colours of third party components for the SWISH light/dark theme
+
+    Bootstrap 3 and C3 have no notion of a dark theme.  This file
+    overrules their colours using the variables of theme.css.  It must
+    be loaded after bootstrap.css and c3.css.  The light colours are
+    those of Bootstrap 3.4.1 and C3, so nothing changes in light mode.
+
+    If SWISH moves to Bootstrap >= 5.3, which supports dark mode using
+    data-bs-theme, the Bootstrap part can go.
+*/
+
+body
+{ color: var(--sw-text);
+  background-color: var(--sw-bg);
+}
+a, .btn-link
+{ color: var(--sw-link);
+}
+a:hover, a:focus, .btn-link:hover, .btn-link:focus
+{ color: var(--sw-link-hover);
+}
+hr
+{ border-top-color: light-dark(#eeeeee, #3c3c3c);
+}
+legend
+{ color: var(--sw-text);
+  border-bottom-color: light-dark(#e5e5e5, #3c3c3c);
+}
+.text-muted
+{ color: light-dark(#777777, #8a8a8a);
+}
+.help-block
+{ color: light-dark(#737373, #8a8a8a);
+}
+code
+{ color: light-dark(#c7254e, #f28bb0);
+  background-color: light-dark(#f9f2f4, #3a2530);
+}
+pre
+{ color: var(--sw-text);
+  background-color: var(--sw-bg-subtle);
+  border-color: var(--sw-border);
+}
+
+/* Navbar */
+
+.navbar-default
+{ background-color: var(--sw-navbar-bg);
+  border-color: var(--sw-navbar-border);
+}
+.navbar-default .navbar-brand,
+.navbar-default .navbar-nav > li > a,
+.navbar-default .navbar-text
+{ color: light-dark(#777777, #b0b0b0);
+}
+.navbar-default .navbar-brand:hover,
+.navbar-default .navbar-brand:focus,
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus
+{ color: var(--sw-text);
+}
+.navbar-default .navbar-nav > .open > a,
+.navbar-default .navbar-nav > .open > a:hover,
+.navbar-default .navbar-nav > .open > a:focus,
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus
+{ color: var(--sw-text-soft);
+  background-color: var(--sw-navbar-border);
+}
+.navbar-default .navbar-toggle
+{ border-color: var(--sw-border-soft);
+}
+.navbar-default .navbar-toggle:hover,
+.navbar-default .navbar-toggle:focus
+{ background-color: var(--sw-bg-strong);
+}
+.navbar-default .navbar-toggle .icon-bar
+{ background-color: var(--sw-muted);
+}
+.navbar-default .navbar-collapse,
+.navbar-default .navbar-form
+{ border-color: var(--sw-navbar-border);
+}
+
+/* Dropdown menus */
+
+.dropdown-menu
+{ background-color: var(--sw-surface);
+  border-color: light-dark(rgba(0,0,0,0.15), #454545);
+  box-shadow: 0 6px 12px light-dark(rgba(0,0,0,0.175), rgba(0,0,0,0.6));
+}
+.dropdown-menu > li > a
+{ color: var(--sw-text);
+}
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus
+{ color: light-dark(#262626, #ffffff);
+  background-color: light-dark(#f5f5f5, #3c3c3c);
+}
+.dropdown-menu > .disabled > a,
+.dropdown-menu > .disabled > a:hover,
+.dropdown-menu > .disabled > a:focus,
+.dropdown-header
+{ color: light-dark(#777777, #8a8a8a);
+}
+.dropdown-menu .divider
+{ background-color: light-dark(#e5e5e5, #454545);
+}
+
+/* Tabs */
+
+.nav > li > a:hover,
+.nav > li > a:focus,
+.nav .open > a,
+.nav .open > a:hover,
+.nav .open > a:focus
+{ background-color: var(--sw-bg-alt);
+}
+.nav-tabs
+{ border-bottom-color: var(--sw-border-soft);
+}
+.nav-tabs > li > a:hover
+{ border-color: var(--sw-bg-alt) var(--sw-bg-alt) var(--sw-border-soft);
+}
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus
+{ color: var(--sw-text-soft);
+  background-color: var(--sw-bg);
+  border-color: var(--sw-border-soft);
+  border-bottom-color: transparent;
+}
+
+/* Buttons.  SWISH uses e.g. class="btn btn-default btn-primary", where
+   Bootstrap's .btn-primary wins because it is defined later.  As this
+   file comes after Bootstrap, we must exclude the other button types. */
+
+.btn-default:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger)
+{ color: var(--sw-text);
+  background-color: light-dark(#ffffff, #3c3c3c);
+  border-color: light-dark(#cccccc, #555555);
+}
+.btn-default:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger):is(:hover, :focus, .focus, :active, .active),
+.open > .dropdown-toggle.btn-default:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger)
+{ color: var(--sw-text);
+  background-color: light-dark(#e6e6e6, #505050);
+  border-color: light-dark(#adadad, #6b6b6b);
+}
+.btn-default:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger):is(.disabled, [disabled]),
+fieldset[disabled] .btn-default:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger)
+{ background-color: light-dark(#ffffff, #2b2b2b);
+  border-color: light-dark(#cccccc, #454545);
+}
+.close,
+.close:hover,
+.close:focus
+{ color: var(--sw-text-strong);
+  text-shadow: 0 1px 0 var(--sw-bg);
+}
+
+/* Forms */
+
+.form-control
+{ color: var(--sw-text-soft);
+  background-color: var(--sw-bg);
+  border-color: var(--sw-border);
+}
+.form-control::placeholder
+{ color: light-dark(#999999, #7a7a7a);
+}
+.form-control[disabled],
+.form-control[readonly],
+fieldset[disabled] .form-control
+{ background-color: var(--sw-bg-alt);
+}
+.input-group-addon
+{ color: var(--sw-text-soft);
+  background-color: var(--sw-bg-alt);
+  border-color: var(--sw-border);
+}
+
+/* Containers */
+
+.well
+{ background-color: var(--sw-bg-subtle);
+  border-color: light-dark(#e3e3e3, #3c3c3c);
+}
+.panel
+{ background-color: var(--sw-bg);
+}
+.panel-default
+{ border-color: var(--sw-border-soft);
+}
+.panel-default > .panel-heading
+{ color: var(--sw-text);
+  background-color: var(--sw-bg-subtle);
+  border-color: var(--sw-border-soft);
+}
+.panel-footer
+{ background-color: var(--sw-bg-subtle);
+  border-top-color: var(--sw-border-soft);
+}
+.list-group-item
+{ background-color: var(--sw-bg);
+  border-color: var(--sw-border-soft);
+}
+.modal-content
+{ background-color: var(--sw-surface);
+  border-color: light-dark(rgba(0,0,0,0.2), #454545);
+}
+.modal-header
+{ border-bottom-color: light-dark(#e5e5e5, #3c3c3c);
+}
+.modal-footer
+{ border-top-color: light-dark(#e5e5e5, #3c3c3c);
+}
+.progress
+{ background-color: var(--sw-bg-subtle);
+}
+
+/* Tables */
+
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td
+{ border-top-color: var(--sw-border-soft);
+}
+.table > thead > tr > th
+{ border-bottom-color: var(--sw-border-soft);
+}
+.table-striped > tbody > tr:nth-of-type(odd)
+{ background-color: light-dark(#f9f9f9, #252526);
+}
+.table-hover > tbody > tr:hover
+{ background-color: light-dark(#f5f5f5, #2b2b2b);
+}
+
+/* Alerts */
+
+.alert-success
+{ color: light-dark(#3c763d, #9ad29a);
+  background-color: light-dark(#dff0d8, #1e3a22);
+  border-color: light-dark(#d6e9c6, #2d5a32);
+}
+.alert-info
+{ color: light-dark(#31708f, #8ecae6);
+  background-color: light-dark(#d9edf7, #1e3a5c);
+  border-color: light-dark(#bce8f1, #24507a);
+}
+.alert-warning
+{ color: light-dark(#8a6d3b, #e9c46a);
+  background-color: light-dark(#fcf8e3, #3f3b1c);
+  border-color: light-dark(#faebcc, #5c5000);
+}
+.alert-danger
+{ color: light-dark(#a94442, #f28b82);
+  background-color: light-dark(#f2dede, #4a2020);
+  border-color: light-dark(#ebccd1, #6a2020);
+}
+
+/* C3 (c3.css).  Series colours are set inline and are kept. */
+
+.c3 path, .c3 line           { stroke: light-dark(#000, #8a8a8a); }
+.c3 text                     { fill: light-dark(#000, #e8e6e3); }
+.c3-grid line                { stroke: light-dark(#aaa, #454545); }
+.c3-grid text                { fill: light-dark(#aaa, #8a8a8a); }
+.c3-chart-arc path           { stroke: light-dark(#fff, #1e1e1e); }
+.c3-chart-arc rect           { stroke: light-dark(white, #1e1e1e); }
+.c3-circle._expanded_        { stroke: light-dark(white, #1e1e1e); }
+.c3-selected-circle          { fill: light-dark(white, #1e1e1e); }
+.c3-legend-background        { fill: var(--sw-surface);
+			       stroke: light-dark(lightgray, #454545); }
+.c3-tooltip                  { background-color: var(--sw-surface);
+			       box-shadow: 7px 7px 12px -9px light-dark(#777, #000); }
+.c3-tooltip th               { background-color: light-dark(#aaa, #454545); }
+.c3-tooltip td               { background-color: var(--sw-surface);
+			       border-left-color: light-dark(#999, #555); }
+.c3-tooltip tr               { border-color: light-dark(#CCC, #454545); }
+.c3-chart-arcs .c3-chart-arcs-background
+			     { fill: light-dark(#e0e0e0, #3c3c3c);
+			       stroke: light-dark(#FFF, #1e1e1e); }
+.c3-chart-arcs .c3-chart-arcs-gauge-unit,
+.c3-chart-arc .c3-gauge-value
+			     { fill: var(--sw-text-strong); }

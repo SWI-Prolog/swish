@@ -1,7 +1,7 @@
 div.prolog-query
 { height: 100%;
   padding: 5px;
-  background-color: #eee;
+  background-color: var(--sw-bg-alt);
   position: relative
 }
 
@@ -37,7 +37,7 @@ div.prolog-query
 { margin-left: 2em;
 }
 
-span.run-chk-table { margin-right: 5px; color: #777777;}
+span.run-chk-table { margin-right: 5px; color: light-dark(#777777, #8a8a8a);}
 span.run-chk-table input { position: relative; top: 2px; }
 
 ul.dropdown-menu.history { max-height: 30ex; overflow: auto; }

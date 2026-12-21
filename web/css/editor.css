@@ -8,23 +8,23 @@
 @import url("../js/codemirror/mode/prolog/prolog-template-hint.css");
 
 .prolog-editor, .CodeMirror { height: 100%; }
-.CodeMirror pre.CodeMirror-placeholder { color: #999; }
+.CodeMirror pre.CodeMirror-placeholder { color: light-dark(#999, #7a7a7a); }
 
 .CodeMirror .source-msg.error {
-  color: red;
-  border-left: 2px solid red;
+  color: var(--sw-error);
+  border-left: 2px solid var(--sw-error);
 }
 
 .CodeMirror .source-msg {
   position: relative;
-  border-left: 2px solid #000;
+  border-left: 2px solid var(--sw-border-black);
   padding: 0px 5px;
-  background-color: #ddd;
+  background-color: var(--sw-bg-strong);
   cursor: hand; cursor: pointer;
 }
 
 .CodeMirror .source-msg > span.glyphicon {
-  color: #000;
+  color: var(--sw-text-strong);
   position: absolute;
   right: 5px;
   top: 5px;
@@ -43,30 +43,30 @@
 }
 
 .CodeMirror-target-line {
-  background-color: yellow;
+  background-color: var(--sw-highlight-bg);
 }
 
 .CodeMirror-search-match {
-  background-color: yellow;
+  background-color: var(--sw-highlight-bg);
 }
 
 .CodeMirror-search-alt-match {
-  background-color: #bee;
+  background-color: var(--sw-alt-match-bg);
 }
 
 		 /*******************************
 		 *	 DEBUGGER SUPPORT	*
 		 *******************************/
 
-.CodeMirror .trace.call      { background-color: #0f0; }
-.CodeMirror .trace.exit      { background-color: #0f0; }
-.CodeMirror .trace.fail      { background-color: #f00; }
-.CodeMirror .trace.redo      { background-color: #ff0; }
-.CodeMirror .trace.exception { background-color: #f0f; }
+.CodeMirror .trace.call      { background-color: var(--sw-trace-call); }
+.CodeMirror .trace.exit      { background-color: var(--sw-trace-exit); }
+.CodeMirror .trace.fail      { background-color: var(--sw-trace-fail); }
+.CodeMirror .trace.redo      { background-color: var(--sw-trace-redo); }
+.CodeMirror .trace.exception { background-color: var(--sw-trace-exception); }
 
 .Prolog-breakpoints { width: 1em; }
 .breakpoint-marker
-{ color: #822;
+{ color: light-dark(#822, #ff4500);
   padding-left: 4px;
   font-size: 120%;
   position: relative; top: -0.2em;
@@ -92,7 +92,7 @@ div.edit-modal > div.mask
   right: 0;
   top: 0;
   bottom: 0;
-  background: #000;
+  background: var(--sw-mask);
   opacity: 0.2;
 }
 
@@ -100,9 +100,9 @@ div.edit-modal .goto-source
 { position: absolute;
   padding: 0.2em 0.5em 0em;
   border-radius: 5px;
-  border: 1px solid #000;
-  background: #fff;
-  box-shadow: 10px 10px 5px #888888;
+  border: 1px solid var(--sw-border-black);
+  background: var(--sw-surface);
+  box-shadow: 10px 10px 5px var(--sw-shadow);
   z-index: 2001;
 }
 
@@ -111,7 +111,41 @@ div.edit-modal .goto-source
 		 *******************************/
 
 div.CodeMirror-dialog
-{ border: 1px solid #888;
-  background: #f8f8f8;
-  box-shadow: 10px 10px 5px #888888;
+{ border: 1px solid var(--sw-border-strong);
+  background: light-dark(#f8f8f8, #2b2b2b);
+  box-shadow: 10px 10px 5px var(--sw-shadow);
 }
+
+		 /*******************************
+		 *	  THEME (light/dark)	*
+		 *******************************/
+
+/* CodeMirror base styles (codemirror.css, show-hint.css) for the dark
+   theme.  The light values are those of CodeMirror.  Same as
+   SWI-Tinker. */
+
+.CodeMirror {
+  color: light-dark(black, #e8e6e3);
+  background: light-dark(white, #1e1e1e);
+}
+.CodeMirror-gutters {
+  background-color: light-dark(#f7f7f7, #252526);
+  border-right-color: light-dark(#ddd, #454545);
+}
+.CodeMirror-linenumber { color: light-dark(#999, #858585); }
+.CodeMirror-cursor { border-left-color: light-dark(black, #ff3030); }
+.CodeMirror-selected { background: light-dark(#d9d9d9, #3a3d41); }
+.CodeMirror-focused .CodeMirror-selected { background: light-dark(#d7d4f0, #264f78); }
+.CodeMirror-line::selection, .CodeMirror-line > span::selection,
+.CodeMirror-line > span > span::selection
+{ background: light-dark(#d7d4f0, #264f78); }
+div.CodeMirror span.CodeMirror-matchingbracket { color: light-dark(#0b0, #32cd32); }
+div.CodeMirror span.CodeMirror-nonmatchingbracket { color: light-dark(#a22, #ff4500); }
+.CodeMirror-dialog-top    { border-bottom-color: light-dark(#eee, #3c3c3c); }
+.CodeMirror-dialog-bottom { border-top-color: light-dark(#eee, #3c3c3c); }
+
+.CodeMirror-hints {
+  background: var(--sw-surface);
+  border-color: light-dark(silver, #555);
+}
+.CodeMirror-hint { color: var(--sw-text-strong); }

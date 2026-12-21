@@ -23,12 +23,13 @@
 .CodeMirror-hints-contextInfo {
   position: absolute;
   z-index: 10;
-  border : double rgb(212, 208, 200) 3px;
+  border : double light-dark(rgb(212, 208, 200), #555555) 3px;
   max-height: 200px;
   max-width: 400px;
   min-width: 400px;
   overflow: auto;
-  background: #FFFFE1;
+  color: var(--sw-text, #333);
+  background: light-dark(#FFFFE1, #3f3b1c);
   font-family: Tahoma;
   font-size: 12px;
   padding: 5px;

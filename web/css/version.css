@@ -21,7 +21,7 @@ a.v-product {
 .v-changelog {
   width: 100%;
   padding: 5px;
-  border: 1px solid #aaa;
+  border: 1px solid light-dark(#aaa, #555);
   border-radius: 5px;
   overflow-y: auto;
   max-height: 50ex;
@@ -29,9 +29,9 @@ a.v-product {
   margin-top: 5px;
 }
 
-.v-author, .v-date { font-style: italic; color: #999; }
-.v-commit { font-style: fixed; color: #aaa; }
-.v-change-header { background: #eee; }
+.v-author, .v-date { font-style: italic; color: light-dark(#999, #8a8a8a); }
+.v-commit { font-style: fixed; color: light-dark(#aaa, #777); }
+.v-change-header { background: var(--sw-bg-alt); }
 .v-change-body { position: relative; }
 
 .v-changelog-tag { font-weight: bold; float: left; padding-right: 1ex}

@@ -5,14 +5,14 @@ div.feedback {
   right: 3px;
   padding: 0px 10px 3px;
   z-index: 1000;
-  border: 1px solid #888;
+  border: 1px solid var(--sw-border-strong);
   border-radius: 5px;
-  background-color: #cff;
-  box-shadow: 3px 3px 5px #888;
+  background-color: var(--sw-info-bg);
+  box-shadow: 3px 3px 5px var(--sw-shadow);
 }
 
 div.feedback.warning {
-  background-color: #fdd;
+  background-color: var(--sw-danger-bg);
 }
 
 .modal-header .glyphicon-warning-sign
@@ -21,7 +21,7 @@ div.feedback.warning {
 }
 
 .modal-header .warning
-{ color: red;
+{ color: var(--sw-error);
 }
 
 div.btn-group.diff

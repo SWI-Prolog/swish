@@ -2,7 +2,7 @@ div.notification
 { display: inline-block;
   position: absolute;
   min-width: 10em;
-  background: #cff;
+  background: var(--sw-info-bg);
   padding: 5px 1em;
   display: none;
   z-index: 1000;
@@ -62,14 +62,14 @@ img.avatar:hover
 div.user-count
 { clear: both;
   text-align:center;
-  color: #888;
+  color: var(--sw-muted);
   font-style: italic;
   font-size: 75%;
   display: none;
 }
 
 li.myself
-{ border-bottom: 3px solid green;
+{ border-bottom: 3px solid var(--sw-ok-strong);
 }
 
 li.user.lost
@@ -94,10 +94,10 @@ li.user.lost
 /* http://www.cssarrowplease.com/ */
 
 .notify-arrow {
-	background: #cff;
-	border: 1px solid #888;
+	background: var(--sw-info-bg);
+	border: 1px solid var(--sw-border-strong);
         border-radius: 5px;
-        box-shadow: 6px 6px 3px #aaa;
+        box-shadow: 6px 6px 3px var(--sw-shadow);
 }
 .notify-arrow:after, .notify-arrow:before {
 	bottom: 100%;
@@ -110,13 +110,13 @@ li.user.lost
 }
 .notify-arrow:after {
 	border-color: rgba(192, 255, 255, 0);
-	border-bottom-color: #cff;
+	border-bottom-color: var(--sw-info-bg);
 	border-width: 14px;
 	margin-left: -14px;
 }
 .notify-arrow:before {
 	border-color: rgba(128, 128, 128, 0);
-	border-bottom-color: #888;
+	border-bottom-color: var(--sw-border-strong);
 	border-width: 15px;
 	margin-left: -15px;
 }

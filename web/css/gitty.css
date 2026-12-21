@@ -3,25 +3,25 @@ span.diff-tags {
 }
 
 .diff-tag {
-  border: 1px solid #ddd;
+  border: 1px solid var(--sw-border-soft);
   padding: 0px 4px;
   margin-left: 2px;
   border-radius: 5px;
-  background-color: #e1edff;
+  background-color: var(--sw-select-bg);
 }
 
-.diff-tag.added   { color: green; }
-.diff-tag.deleted { text-decoration: line-through; color: red; }
+.diff-tag.added   { color: var(--sw-ok-strong); }
+.diff-tag.deleted { text-decoration: line-through; color: var(--sw-error); }
 
-pre.udiff .udiff-del { color: red; }
-pre.udiff .udiff-add { color: green; }
+pre.udiff .udiff-del { color: var(--sw-error); }
+pre.udiff .udiff-add { color: var(--sw-ok-strong); }
 pre.udiff {
   max-height: 30em;
   overflow-y: auto;
 }
 
-td.commit-message.no-comment { color: #ccc; }
-td.skipped-commits { font-style: italic; text-align: center; color: #888}
+td.commit-message.no-comment { color: var(--sw-faint); }
+td.skipped-commits { font-style: italic; text-align: center; color: var(--sw-muted)}
 
 div.gitty-history-table {
   width: 100%;

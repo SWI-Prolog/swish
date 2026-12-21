@@ -3,7 +3,7 @@
 
 #login.login  > .logout { display: none; }
 #login.logout > .login  { display: none; }
-#login.logout > .logout { color: green; }
+#login.logout > .logout { color: var(--sw-ok-strong); }
 
 #login .value { margin-left: 5px; }
 

@@ -38,18 +38,18 @@ table.diff tbody {
 }
 table.diff tbody th {
 	font-family:verdana,arial,'Bitstream Vera Sans',helvetica,sans-serif;
-	background:#EED;
+	background:light-dark(#EED, #2b2b22);
 	font-size:11px;
 	font-weight:normal;
-	border:1px solid #BBC;
-	color:#886;
+	border:1px solid light-dark(#BBC, #454545);
+	color:light-dark(#886, #b0ad88);
 	padding:.3em .5em .1em 2em;
 	text-align:right;
 	vertical-align:top
 }
 table.diff thead {
-	border-bottom:1px solid #BBC;
-	background:#EFEFEF;
+	border-bottom:1px solid light-dark(#BBC, #454545);
+	background:light-dark(#EFEFEF, #2b2b2b);
 	font-family:Verdana
 }
 table.diff thead th.texttitle {
@@ -60,24 +60,24 @@ table.diff tbody td {
 	vertical-align:top;
 }
 table.diff .empty {
-	background-color:#DDD;
+	background-color:light-dark(#DDD, #3c3c3c);
 }
 table.diff .replace {
-	background-color:#FD8
+	background-color:light-dark(#FD8, #5c5000)
 }
 table.diff .delete {
-	background-color:#E99;
+	background-color:light-dark(#E99, #6a2020);
 }
 table.diff .skip {
-	background-color:#EFEFEF;
-	border:1px solid #AAA;
-	border-right:1px solid #BBC;
+	background-color:light-dark(#EFEFEF, #2b2b2b);
+	border:1px solid light-dark(#AAA, #555);
+	border-right:1px solid light-dark(#BBC, #454545);
 }
 table.diff .insert {
-	background-color:#9E9
+	background-color:light-dark(#9E9, #1e4620)
 }
 table.diff th.author {
 	text-align:right;
-	border-top:1px solid #BBC;
-	background:#EFEFEF
+	border-top:1px solid light-dark(#BBC, #454545);
+	background:light-dark(#EFEFEF, #2b2b2b)
 }

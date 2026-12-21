@@ -430,6 +430,8 @@ define([ "jquery", "config", "preferences", "links", "form", "backend",
    * See http://stackoverflow.com/questions/9975810/make-iframe-automatically-adjust-height-according-to-the-contents-without-using
    */
   window.resizeIframe = function(iframe) {
+    if ( window.swishTheme )
+      window.swishTheme.syncFrame(iframe);
     iframe.style.height = 0;
     iframe.style.height = iframe.contentWindow.document.body.scrollHeight+20
                           + 'px';

@@ -76,7 +76,7 @@ table.chat-input textarea
 { resize: vertical;
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid #888;
+  border: 1px solid var(--sw-border-strong);
   border-radius: 5px;
 }
 
@@ -86,8 +86,8 @@ div.chatroom div.chat-message
   margin-right: 10%;
   margin-left: 5px;
   margin-bottom: 1ex;
-  background-color: #eee;
-  border: 1px solid #ccc;
+  background-color: var(--sw-bg-alt);
+  border: 1px solid var(--sw-border);
   border-radius: 5px;
   padding: 3px 5px;
 }
@@ -107,12 +107,12 @@ div.chat-message div.avatar-container
 
 span.chat-sender
 { font-weight: bold;
-  color: #4888be;
+  color: var(--sw-accent-soft);
 }
 
 span.chat-time
 { font-family: italic;
-  color: #4888be;
+  color: var(--sw-accent-soft);
 }
 
 span.chat-sender::after
@@ -120,11 +120,11 @@ span.chat-sender::after
 }
 
 span.commit-message
-{ color: #060;
+{ color: var(--sw-ok);
 }
 
 span.no-commit-message
-{ font-size: 80%; color: #f80;
+{ font-size: 80%; color: var(--sw-warning-soft);
 }
 
 /* Tooltip styling */
@@ -135,9 +135,9 @@ span.no-commit-message
 }
 
 .chat-message .tooltip-inner
-{ background: #ffd;
+{ background: var(--sw-note-bg);
   padding: 5px 5px;
-  border: 1px solid #888;
+  border: 1px solid var(--sw-border-strong);
   border-radius: 5px;
 }
 

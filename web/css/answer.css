@@ -14,17 +14,17 @@ div.render-multi {
 
 #render-select {
   position: absolute;
-  background-color: #fff;
+  background-color: var(--sw-surface);
   padding: 5px 0px 5px 20px;
-  border: 1px solid #000;
+  border: 1px solid var(--sw-border-black);
   border-radius: 5px;
-  box-shadow: 5px 5px 5px #888;
+  box-shadow: 5px 5px 5px var(--sw-shadow);
   z-index: 500;
   white-space: nowrap;
 }
 
 .render-selecting {
-  outline: 1px solid #800;
+  outline: 1px solid var(--sw-var);
 }
 
 .render-multi-active {
@@ -45,7 +45,7 @@ div.render-item a {
 		 *******************************/
 
 div.render-error { display: inline-block; }
-div.render-error span.error { color: #f00; }
+div.render-error span.error { color: var(--sw-error); }
 
 		 /*******************************
 		 *	   CONSOLE OUTPUT	*
@@ -83,9 +83,9 @@ a.download span.glyphicon
 
 div.debug-msg
 { margin-left: 2em;
-  border: 1px solid #888;
+  border: 1px solid var(--sw-border-strong);
   border-radius: 5px;
-  background: #beb;
+  background: var(--sw-ok-bg);
 }
 
 div.debug-msg span.topic
@@ -115,7 +115,7 @@ div.wfs-residual-program
 div.wfs-title
 { font-style: italic;
   font-size: 80%;
-  color: #060;
+  color: var(--sw-ok);
 }
 
 pre.wfs-residual-program
@@ -124,12 +124,12 @@ pre.wfs-residual-program
 }
 
 span.wfs_undefined span.pl-atom
-{ color: #51a3a3;
+{ color: light-dark(#51a3a3, #01bdbd);
   font-weight: bold;
 }
 
 span.wfs_undefined span.pl-compound.pl-level-0 span.pl-functor
-{ color: #51a3a3;
+{ color: light-dark(#51a3a3, #01bdbd);
   font-weight: bold;
 }
 
@@ -146,18 +146,18 @@ but that is rather expensive.
 /* General TABLE renderer */
 
 .render-table {
-  border: 2px solid #333;
+  border: 2px solid var(--sw-border-heavy);
 }
 
-.render-table td { padding: 0px 5px; border: 1px solid #888;}
-.render-table th { padding: 0px 5px; border: 1px solid #888; text-align: center;}
+.render-table td { padding: 0px 5px; border: 1px solid var(--sw-border-strong);}
+.render-table th { padding: 0px 5px; border: 1px solid var(--sw-border-strong); text-align: center;}
 
-.render-table tr:nth-child(odd)  { background-color: #eee; }
-.render-table tr:nth-child(even) { background-color: #fff; }
-.render-table tr.hrow            { border-bottom: 2px solid #333; }
+.render-table tr:nth-child(odd)  { background-color: var(--sw-bg-alt); }
+.render-table tr:nth-child(even) { background-color: var(--sw-bg); }
+.render-table tr.hrow            { border-bottom: 2px solid var(--sw-border-heavy); }
 
-.render-code-list { color: #040; font-style: italic; }
-.render-ellipsis  { colour: blue; padding: 0px 5px;}
+.render-code-list { color: light-dark(#040, #98fb98); font-style: italic; }
+.render-ellipsis  { color: var(--sw-accent); padding: 0px 5px;}
 
 /* General SVG Tree renderer */
 
@@ -165,8 +165,13 @@ but that is rather expensive.
 .render-svg-tree svg text               { padding:0.5em 0.2em; }
 .render-svg-tree svg g.collapsed g text { padding:0px 0.5ex; }
 .render-svg-tree svg polyline           { fill:none; }
-.render-svg-tree g.noleaf text		{ font-weight: bold;   fill: blue;}
-.render-svg-tree g.leaf text		{ font-weight: normal; fill: black;}
+.render-svg-tree g.noleaf text		{ font-weight: bold;   fill: light-dark(blue, #60cdff);}
+.render-svg-tree g.leaf text		{ font-weight: normal; fill: light-dark(black, #e8e6e3);}
+/* svg-tree-drawer.js adds `line, path, polyline {stroke:black}` */
+.render-svg-tree svg line,
+.render-svg-tree svg path,
+.render-svg-tree svg polyline
+					{ stroke: light-dark(black, #c8c6c3); }
 
 /* C3 renderer */
 
@@ -186,10 +191,10 @@ div.R.svg svg
 
 div.download {
   padding: 5px;
-  border: 1px solid #000;
+  border: 1px solid var(--sw-border-black);
   border-radius: 5px;
-  background: #fff;
-  box-shadow: 5px 5px 5px #888;
+  background: var(--sw-surface);
+  box-shadow: 5px 5px 5px var(--sw-shadow);
   position: absolute;
   top: 5px;
   left: 5px;

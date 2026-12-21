@@ -5,9 +5,9 @@ span.twitter-typeahead .tt-menu {
   list-style: none;
   font-size: 14px;
   text-align: left;
-  background-color: #ffffff;
+  background-color: var(--sw-surface);
   border: 1px solid #cccccc;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.15), #454545);
   border-radius: 4px;
   -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
@@ -19,17 +19,17 @@ span.twitter-typeahead .tt-suggestion > p {
   clear: both;
   font-weight: normal;
   line-height: 1.42857143;
-  color: #333333;
+  color: var(--sw-text);
   white-space: nowrap;
 }
 span.twitter-typeahead .tt-suggestion:hover,
 span.twitter-typeahead .tt-suggestion:focus {
   text-decoration: none;
   outline: 0;
-  background-color: #e8e8e8;
+  background-color: light-dark(#e8e8e8, #3c3c3c);
 }
 span.twitter-typeahead .tt-suggestion.tt-cursor {
-  background-color: #f8f8f8;
+  background-color: light-dark(#f8f8f8, #333333);
 }
 span.twitter-typeahead {
   width: 100%;
@@ -55,11 +55,11 @@ span.twitter-typeahead {
 }
 
 .tt-match.predicate.built_in .tt-label {
-  color: blue;
+  color: var(--sw-accent);
 }
 
 .tt-suggestion .tt-title {
-  color: #555555;
+  color: var(--sw-text-soft);
   white-space: nowrap;
   overflow: hidden;
   font-style: italic;
@@ -74,11 +74,11 @@ span.twitter-typeahead {
 
 .tt-suggestion .tt-tag {
   max-width: 30px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--sw-border-soft);
   padding: 0px 4px;
   margin-left: 2px;
   border-radius: 5px;
-  background-color: #e1edff;
+  background-color: var(--sw-select-bg);
 }
 
 .tt-suggestion .tt-line {
@@ -90,9 +90,9 @@ span.twitter-typeahead {
   width: 40px;
   min-width: 20px;
   font-family: monospace;
-  color: #999;
-  background-color: #eee;
-  border-right: 1px solid #ddd;
+  color: light-dark(#999, #858585);
+  background-color: var(--sw-bg-alt);
+  border-right: 1px solid var(--sw-border-soft);
   padding: 0 3px 0 5px;
   text-align: right;
 }
@@ -104,8 +104,8 @@ span.twitter-typeahead {
 
 div.tt-file-header {
   padding-left: 5em;
-  background-color: #ddd;
-  color: #000;
+  background-color: var(--sw-bg-strong);
+  color: var(--sw-text-strong);
 }
 
 span.tt-path-file {

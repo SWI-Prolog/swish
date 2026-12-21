@@ -78,24 +78,24 @@ sudoku_style -->
 	      <style>
 div.sudoku { vertical-align: top;
 	     display:inline-block;
-	     border: 3px solid black;
+	     border: 3px solid light-dark(black, #c8c6c3);
 	     width: 220px;
 	     height: 220px;
 	     font-size: 0;
 	   }
 div.sudoku-row     { height: 11.11%; }
-div.sudoku-row.fat { border-bottom: 2px solid black;}
+div.sudoku-row.fat { border-bottom: 2px solid light-dark(black, #c8c6c3);}
 div.sudoku-cell { width: 11.11%; height: 100%;
 		  font-size: 12px;
 		  font-weight: bold;
 		  display: inline-block;
 		  box-sizing: border-box;
-		  border: 1px solid #888;
+		  border: 1px solid light-dark(#888, #555);
 		  margin: 0px;
 		  text-align: center;
 		  vertical-align: middle;
 		}
-div.sudoku-cell.fat { border-right: 2px solid black;}
+div.sudoku-cell.fat { border-right: 2px solid light-dark(black, #c8c6c3);}
 	      </style>
 	     |}).
 

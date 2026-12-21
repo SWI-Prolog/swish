@@ -2,22 +2,22 @@
    which uses `.cm-s-prolog span.cm-atom`, etc.
 */
 
-.pl-ellipsis      {color:blue; text-decoration:underline;}
-.pl-functor:hover {color:blue; text-decoration:underline;}
-.pl-infix:hover   {color:blue; text-decoration:underline;}
-.pl-var		  {color:#800;}  /* Normal variable */
-.pl-ovar	  {color:#800; font-weight: bold;}  /* Answer field output */
-.pl-anon	  {color:#800;}  /* _ */
-.pl-avar	  {color:#888;}  /* _GXXX */
-.pl-var		  {color:#800;}
-.pl-atom	  {color:#730;}
-.pl-quoted-atom   {color:#008; white-space:pre;}
-.pl-functor	  {color:#000; font-style: italic;}
-.pl-comment	  {color:#060; font-style: italic;}
+.pl-ellipsis      {color:light-dark(blue, #60cdff); text-decoration:underline;}
+.pl-functor:hover {color:light-dark(blue, #60cdff); text-decoration:underline;}
+.pl-infix:hover   {color:light-dark(blue, #60cdff); text-decoration:underline;}
+.pl-var		  {color:light-dark(#800, #ff4500);}  /* Normal variable */
+.pl-ovar	  {color:light-dark(#800, #ff4500); font-weight: bold;}  /* Answer field output */
+.pl-anon	  {color:light-dark(#800, #ff4500);}  /* _ */
+.pl-avar	  {color:light-dark(#888, #8a8a8a);}  /* _GXXX */
+.pl-var		  {color:light-dark(#800, #ff4500);}
+.pl-atom	  {color:light-dark(#730, #d7ba7d);}
+.pl-quoted-atom   {color:light-dark(#008, #98fb98); white-space:pre;}
+.pl-functor	  {color:light-dark(#000, #e8e6e3); font-style: italic;}
+.pl-comment	  {color:light-dark(#060, #00ff00); font-style: italic;}
 .pl-key		  {font-weight: bold;}
 
 .pl-active
-{ background: #cfc;
+{ background: light-dark(#cfc, #1e4620);
 }
 
 .pl-active > .pl-trigger
@@ -37,8 +37,8 @@
 
 .pl-adaptive.pl-active span.pl-punct
 { font-weight: bold;
-  color: red;
-  background: yellow;
+  color: light-dark(red, #ff4500);
+  background: light-dark(yellow, #5c5000);
 }
 .pl-adaptive.pl-active .pl-adaptive:not(.pl-active) .pl-punct
 { font-weight: initial;
@@ -85,7 +85,7 @@ span.pl-binding-value.fold:after
 .pl-compound.vertical > .pl-compound-args
 { display: block;
   padding-left: 1px;
-  border-left: 1px solid #aaa;
+  border-left: 1px solid light-dark(#aaa, #666);
 }
 .pl-compound.vertical > .pl-compound-args > .pl-compound-arg
 { display: block;
@@ -115,7 +115,7 @@ span.pl-binding-value.fold:after
 .pl-dict.vertical > .pl-dict-body
 { display: block;
   padding-left: 1px;
-  border-left: 1px solid #aaa;
+  border-left: 1px solid light-dark(#aaa, #666);
 }
 
 .pl-dict.vertical > .pl-dict-body > .pl-dict-kvs
@@ -197,12 +197,12 @@ span.pl-embrace.vertical span.pl-parenthesis
 /* Mode switching menu.  A bit inspired by Bootstrap, but independent thereof. */
 
 ul.pl-compound-menu
-{ background: #fff;
+{ background: light-dark(#fff, #2b2b2b);
   font-weight: initial;
   font-style: initial;
   list-style-type: none;
   padding: 0;
-  border: 1px solid #888;
+  border: 1px solid light-dark(#888, #555);
   position: absolute;
   z-index: 1000;
 }
@@ -213,12 +213,12 @@ ul.pl-compound-menu > li
 }
 
 ul.pl-compound-menu > li:hover
-{ background: #ddd;
+{ background: light-dark(#ddd, #3c3c3c);
 }
 
 ul.pl-compound-menu > li
 { cursor: pointer;
-  color: #333;
+  color: light-dark(#333, #e8e6e3);
 }
 
 ul.pl-compound-menu > li > span.glyphicon
@@ -232,6 +232,19 @@ ul.pl-compound-menu > li > span.pl-title
 
 ul.pl-compound-menu > li > span.pl-title
 { font-weight: bold;
-  color: #000;
+  color: light-dark(#000, #fff);
 }
 
+
+/* left/right-parenthesis.svg are black: invert them in dark mode */
+
+:root[data-theme="dark"] span.pl-embrace.vertical span.pl-embraced:before,
+:root[data-theme="dark"] span.pl-embrace.vertical span.pl-embraced:after
+{ filter: invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) span.pl-embrace.vertical span.pl-embraced:before,
+  :root:not([data-theme]) span.pl-embrace.vertical span.pl-embraced:after
+  { filter: invert(1);
+  }
+}

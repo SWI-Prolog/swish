@@ -162,11 +162,11 @@ CodeMirror.modes.eval = CodeMirror.modes.prolog;
 	  if ( ev.type == "mouseenter" ) {
 	    var select = cell_type_select_div();
 
-	    mdiv.find(".nb-menu-line").css("background-color", "#333");
+	    mdiv.find(".nb-menu-line").css("background-color", "var(--sw-border-heavy, #333)");
 
 	    function removeSelector() {
 	      select.remove();
-	      mdiv.find(".nb-menu-line").css("background-color", "#fff");
+	      mdiv.find(".nb-menu-line").css("background-color", "");
 	      data.menu_state = "idle";
 	    }
 
@@ -184,7 +184,7 @@ CodeMirror.modes.eval = CodeMirror.modes.prolog;
 	    }, 250);
 	  } else {
 	    if ( data.menu_state != "showing" )
-	      mdiv.find(".nb-menu-line").css("background-color", "#fff");
+	      mdiv.find(".nb-menu-line").css("background-color", "");
 	  }
 	});
 

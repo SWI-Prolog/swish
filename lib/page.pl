@@ -379,6 +379,7 @@ swish_navbar(Options) -->
 			 ul([class([nav, 'navbar-nav', 'navbar-right'])],
 			    [ li(\notifications(Options)),
 			      li(\search_box(Options)),
+			      li(\theme_toggle),
 			      \li_login_button(Options),
 			      li(\broadcast_bell(Options)),
 			      li(\updates(Options))
@@ -405,6 +406,32 @@ collapsed_button -->
 
 updates(_Options) -->
 	html([ a(id('swish-updates'), []) ]).
+
+%!	theme_toggle//
+%
+%	Emit the button to switch between the automatic, light and dark
+%	colour theme.  The button is handled by =|js/theme.js|=, while
+%	=|css/theme.css|= shows the icon for the current theme.
+
+theme_toggle -->
+	html(button([ type(button),
+		      class('theme-toggle'),
+		      title('Switch between automatic, light and dark theme'),
+		      'aria-label'('Switch colour theme')
+		    ],
+		    \[ '<svg class="theme-auto" viewBox="0 0 24 24" aria-hidden="true">',
+			 '<circle cx="12" cy="12" r="9"/>',
+			 '<path class="fill" d="M12 3a9 9 0 0 1 0 18z"/>',
+		       '</svg>',
+		       '<svg class="theme-light" viewBox="0 0 24 24" aria-hidden="true">',
+			 '<circle cx="12" cy="12" r="4"/>',
+			 '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4',
+			 'M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+		       '</svg>',
+		       '<svg class="theme-dark" viewBox="0 0 24 24" aria-hidden="true">',
+			 '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+		       '</svg>'
+		     ])).
 
 
 		 /*******************************
@@ -806,11 +833,14 @@ rjs_timeout(_) --> [].
 
 include_swish_css -->
 	{ swish_resource(css, CSS),
-	  http_absolute_location(swish(css/CSS), SwishCSS, [])
+	  http_absolute_location(swish(css/CSS), SwishCSS, []),
+	  http_absolute_location(swish('js/theme.js'), ThemeJS, [])
 	},
-	html(link([ rel(stylesheet),
-		    href(SwishCSS)
-		  ])).
+	html([ link([ rel(stylesheet),
+		      href(SwishCSS)
+		    ]),
+	       script(src(ThemeJS), [])
+	     ]).
 
 swish_resource(Type, ID) :-
 	alt(Type, ID, File),

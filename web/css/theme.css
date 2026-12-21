@@ -1,0 +1,166 @@
+/*  Colour theme of SWISH
+
+    All colours of SWISH are defined here as custom properties, each as
+    light-dark(Light, Dark).  The light colours are the colours SWISH
+    always used.  The dark colours follow the dark theme of SWI-Prolog's
+    IDE tools (library(theme/dark)), as do SWI-Tinker and the website.
+
+    The theme follows the browser/OS preference (prefers-color-scheme)
+    unless the user selected one explicitly using the toggle in the
+    navbar (see js/theme.js), which sets data-theme="light" or
+    data-theme="dark" on <html>.
+
+    Use these variables rather than literal colours in the other
+    stylesheets.  Bootstrap 3 and C3 do not know about themes;
+    vendor-colours.css maps their colours onto these variables.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* Backgrounds */
+  --sw-bg:            light-dark(#ffffff, #1e1e1e);	/* page, editor */
+  --sw-surface:       light-dark(#ffffff, #2b2b2b);	/* menus, popups */
+  --sw-bg-alt:        light-dark(#eeeeee, #252526);	/* query, stripes */
+  --sw-bg-subtle:     light-dark(#f5f5f5, #2b2b2b);	/* wells, headers */
+  --sw-bg-strong:     light-dark(#dddddd, #3c3c3c);	/* hover, marks */
+  --sw-bg-heavy:      light-dark(#cccccc, #454545);
+  --sw-navbar-bg:     light-dark(#f8f8f8, #2b2b2b);
+  --sw-navbar-border: light-dark(#e7e7e7, #3c3c3c);
+  --sw-mask:          #000000;
+  --sw-shadow:        light-dark(#888888, #101010);
+
+  /* Text */
+  --sw-text:          light-dark(#333333, #e8e6e3);	/* Bootstrap body */
+  --sw-text-strong:   light-dark(#000000, #ffffff);
+  --sw-text-soft:     light-dark(#555555, #c8c6c3);
+  --sw-muted:         light-dark(#888888, #8a8a8a);
+  --sw-faint:         light-dark(#cccccc, #5a5a5a);
+  --sw-link:          light-dark(#337ab7, #60cdff);
+  --sw-link-hover:    light-dark(#23527c, #9ad9ff);
+  --sw-accent:        light-dark(#0000ff, #60cdff);	/* "blue" text */
+  --sw-accent-soft:   light-dark(#4888be, #79b8ff);
+
+  /* Lines */
+  --sw-border:        light-dark(#cccccc, #454545);
+  --sw-border-soft:   light-dark(#dddddd, #3c3c3c);
+  --sw-border-strong: light-dark(#888888, #6b6b6b);
+  --sw-border-heavy:  light-dark(#333333, #8a8a8a);
+  --sw-border-black:  light-dark(#000000, #8a8a8a);
+
+  /* Status */
+  --sw-ok:            light-dark(#006600, #32cd32);	/* #060 */
+  --sw-ok-strong:     light-dark(#008000, #32cd32);	/* green */
+  --sw-error:         light-dark(#ff0000, #ff4500);
+  --sw-error-soft:    light-dark(#bb4444, #f28b82);
+  --sw-warning:       light-dark(#ffa500, #ffa500);	/* orange */
+  --sw-warning-soft:  light-dark(#ff8800, #f0a258);
+  --sw-var:           light-dark(#880000, #ff4500);	/* Prolog variable */
+
+  /* Highlighted backgrounds */
+  --sw-highlight-bg:  light-dark(#ffff00, #806000);	/* search match */
+  --sw-alt-match-bg:  light-dark(#bbeeee, #1f4e79);
+  --sw-select-bg:     light-dark(#e1edff, #1e3a5c);
+  --sw-info-bg:       light-dark(#ccffff, #1e3a5c);	/* #cff */
+  --sw-danger-bg:     light-dark(#ffdddd, #4a2020);	/* #fdd */
+  --sw-error-bg:      light-dark(#ffeeee, #4a2020);	/* #fee */
+  --sw-note-bg:       light-dark(#ffffdd, #3f3b1c);	/* #ffd */
+  --sw-flash-bg:      light-dark(#ffffaa, #5c5000);
+  --sw-ok-bg:         light-dark(#bbeebb, #1e4620);	/* #beb */
+  --sw-file-bg:       light-dark(#d7fbff, #1e3a5c);
+  --sw-busy-bg:       light-dark(#ccccff, #1e3a5c);
+
+  /* Debugger ports, as background of the current source line */
+  --sw-trace-call:      light-dark(#00ff00, #1e4620);
+  --sw-trace-exit:      light-dark(#00ff00, #1e4620);
+  --sw-trace-fail:      light-dark(#ff0000, #6a2020);
+  --sw-trace-redo:      light-dark(#ffff00, #5c5000);
+  --sw-trace-exception: light-dark(#ff00ff, #4a1e4a);
+
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Theme switch in the navbar.  theme.js handles the button; the icon
+   shows the current choice: auto (no data-theme), light or dark. */
+
+.navbar button.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  margin: 11px 5px 0px 5px;
+  padding: 0;
+  color: var(--sw-muted);
+  background: transparent;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.navbar button.theme-toggle:hover,
+.navbar button.theme-toggle:focus-visible
+{ color: var(--sw-text);
+  background: var(--sw-bg-strong);
+}
+button.theme-toggle svg {
+  display: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button.theme-toggle svg.theme-auto path.fill { fill: currentColor; }
+:root:not([data-theme]) button.theme-toggle svg.theme-auto,
+:root[data-theme="light"] button.theme-toggle svg.theme-light,
+:root[data-theme="dark"]  button.theme-toggle svg.theme-dark
+{ display: block; }
+
+/* Rendered graphics.
+
+   Graphviz and Vega produce drawings with their own
+   colours, designed for a white background.  In dark mode we apply a
+   "smart invert": invert the lightness and rotate the hue back.
+   invert(0.88) maps white onto the dark background (#1e1e1e) and
+   black onto light grey.  --sw-invert and --sw-hue are 0 in light
+   mode, which makes the filter a no-op.
+
+   C3 charts are themed in vendor-colours.css and the SVG tree in
+   answer.css.  The SVG tree is not inverted because its nodes may hold
+   term renderings that follow the theme themselves.  The chess and sudoku renderers
+   (lib/render/chess.pl, sudoku.pl) use light-dark() in their styles. */
+
+:root
+{ --sw-invert: 0;
+  --sw-hue: 0deg;
+}
+:root[data-theme="dark"]
+{ --sw-invert: 0.88;
+  --sw-hue: 180deg;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])
+  { --sw-invert: 0.88;
+    --sw-hue: 180deg;
+  }
+}
+
+.render-graphviz svg,
+.render-vega
+{ filter: invert(var(--sw-invert)) hue-rotate(var(--sw-hue));
+}
+
+/* The help pages write the SWISH logo as
+   <span style="color:darkblue">SWI</span><span style="color:maroon">SH</span>
+   These colours are hardly readable on a dark background. */
+
+span[style="color:darkblue"]
+{ color: light-dark(darkblue, #79b8ff) !important;
+}
+span[style="color:maroon"]
+{ color: light-dark(maroon, #f28b82) !important;
+}

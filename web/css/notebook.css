@@ -24,7 +24,7 @@
   padding-top: 5px;
   padding-bottom: 5px;
   margin-bottom: 1em;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--sw-border-soft);
 }
 
 .nb-toolbar .action-fullscreen
@@ -126,7 +126,7 @@ div.notebook-menu {
 { font-size: 150%;
   padding: 0px 5px;
   border: 0px;
-  color: #888;
+  color: var(--sw-muted);
   background-color: transparent;
   float: right;
 }
@@ -139,7 +139,7 @@ div.notebook-menu {
 
 .nb-cell.markdown.active > div.editor,
 .nb-cell.html.active > div.editor
-{ border: 1px dotted #888;
+{ border: 1px dotted var(--sw-border-strong);
   border-radius: 5px;
   margin-bottom: 5px;
   margin-right: 52px;
@@ -167,7 +167,7 @@ div.notebook-menu {
 }
 
 .nb-cell span.glyphicon-cloud
-{ color: black;
+{ color: var(--sw-text-strong);
 }
 
 .nb-cell.background span.glyphicon-cloud
@@ -175,8 +175,8 @@ div.notebook-menu {
 }
 
 .nb-cell > .with-buttons
-{ background-color: #eee;
-  border: 1px solid #ccc;
+{ background-color: var(--sw-bg-alt);
+  border: 1px solid var(--sw-border);
   border-radius: 5px;
   width: calc(100% - 50px);
 }
@@ -190,12 +190,12 @@ div.notebook-menu {
 { background: transparent;
   padding: 3px 5px 0px 5px;
   border: 0px;
-  color: #888;
+  color: var(--sw-muted);
 }
 
 
 .nb-query-menu button:hover
-{ color: #000;
+{ color: var(--sw-text-strong);
 }
 
 .nb-cell .prolog-prompt
@@ -221,7 +221,7 @@ div.notebook-menu {
 }
 
 .nb-cell.not-for-query .CodeMirror
-{ background-color: #bbb;
+{ background-color: light-dark(#bbb, #3c3c3c);
 }
 
 .nb-placeholder
@@ -261,7 +261,7 @@ div.notebook-menu {
 }
 
 .nb-cell.markdown blockquote
-{ border-left: 5px solid #ccc;
+{ border-left: 5px solid var(--sw-border);
 }
 
 a.btn-image
@@ -295,11 +295,11 @@ span.menu-space
 /* ```{eval} cells */
 
 pre.eval.error
-{ color: red;
+{ color: var(--sw-error);
 }
 
 pre.eval.warning
-{ color: orange;
+{ color: var(--sw-warning);
 }
 
 /* menu between cells */
@@ -335,6 +335,6 @@ div.nb-menu .btn
 }
 
 div.nb-menu label
-{ background-color: #fff;
+{ background-color: var(--sw-bg);
   padding: 0px 3px;
 }
