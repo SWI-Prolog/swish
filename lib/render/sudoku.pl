@@ -120,7 +120,7 @@ cells([H|T], I) -->
 	},
 	html(div(class(['sudoku-cell'|Extra]), \value(H))), cells(T, I2).
 
-value(H) --> { var(H) }, !.
+value(H) --> { empty_cell(H) }, !.
 value(H) --> term(H, []).
 
 
@@ -139,5 +139,14 @@ is_row(Row) :-
 	length(Row, 9),
 	maplist(is_cell, Row).
 
-is_cell(Var) :- var(Var).
+is_cell(Var) :- empty_cell(Var), !.
 is_cell(I)   :- integer(I), between(1, 9, I).
+
+%!	empty_cell(@Cell) is semidet.
+%
+%	True when Cell is an empty cell.  Before the answer is rendered,
+%	the toplevel binds the unbound variables to '$VAR'(Name) terms,
+%	e.g., '$VAR'('_') or '$VAR'('_A').
+
+empty_cell(Var) :- var(Var), !.
+empty_cell('$VAR'(Name)) :- atom(Name).
