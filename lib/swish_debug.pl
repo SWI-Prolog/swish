@@ -319,8 +319,15 @@ debug_topic(debug_topic(_Topic, TopicString, false)) -->
 
 :- multifile
     sandbox:safe_global_variable/1,
+    sandbox:safe_primitive/1,
     sandbox:safe_meta/2.
 
+% debug/1 and nodebug/1 update debugging/2.   The sandbox only accepts
+% database updates in the module  of  the   query.  These  are  safe as
+% debugging/2 is thread local, i.e., local to the pengine.
+
+sandbox:safe_primitive(swish_debug:debug(_)).
+sandbox:safe_primitive(swish_debug:nodebug(_)).
 sandbox:safe_global_variable(swish_debug_printing).
 sandbox:safe_meta(swish_debug:print_debug(_Topic, Format, Args), Calls) :-
     sandbox:format_calls(Format, Args, Calls).
